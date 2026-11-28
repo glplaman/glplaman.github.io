@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>查找替换篇 Find & Replace</title>
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <base target="_blank">
+</head>
+
+<body>
+  <header></header>
+  <div class="w">
+    <h1>查找替换篇</h1>
+    <h3>Find & Replace</h3>
+    <dl>
+      <dt>查找 Find</dt>
+      <dd>快捷键：Ctrl + F</dd>
+      <dt>替换 Replace</dt>
+      <dd>快捷键：Ctrl + H</dd>
+      <dd>利用对话框底部的"格式"和"特殊格式"，配合通配符，实现更强大的操作</dd>
+      <dd>查找对象仅限静态文本；无法操作自动编号等对象</dd>
+      <figure>
+        <img src="./imgs/whome-h.png" alt="h">
+        <figcaption>查找替换</figcaption>
+      </figure>
+      <dt>通配符 </dt>
+      <dd>通配符匹配结果不区分大小写</dd>
+      <table style="max-width: 563px;">
+        <caption>通配符 Wildcard</caption>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Desc</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>*</td>
+            <td>0 个或多个任意字符
+              <br>a*b：ab a1b a12b a123b ...
+            </td>
+          </tr>
+          <tr>
+            <td>?</td>
+            <td>1 个任意字符
+              <br>a?b：a1b a2b a3b ...
+            </td>
+          </tr>
+          <tr>
+            <td>[]</td>
+            <td>限定范围</td>
+          </tr>
+          <tr>
+            <td>\</td>
+            <td>转义符；查找通配符 \*、\?、\\</td>
+          </tr>
+          <tr>
+            <td>()</td>
+            <td>用以分组，如查找串目标有多个
+              <br>结果串中，使用\1\2...代替对应的分组
+            </td>
+          </tr>
+          <tr>
+            <td>^&</td>
+            <td>整个查找串；原样保留</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tips">
+        <p>? 管单个</p>
+        <p>* 管多个</p>
+        <p>[] 管范围</p>
+        <p>() 管分组</p>
+        <p>\ 管转义</p>
+        <p>^& 管原样保留</p>
+      </div>
+      <div class="demo">将所有括号内的内容都替换为空，如（大）、（一二三）、（甲乙丙丁）、（东西南北中）...</div>
+      <dd>方案1：使用特殊字符 - 任意字符 ^?；多次替换实现</dd>
+      <dd>方案2：使用通配符 ?、??、???；多次替换实现</dd>
+      <dd>方案3：使用通配符 *；1次替换实现</dd>
+      <div class="demo">为试卷中所有选项[A]、[B]、[C]、[D]的后面添加一个空格</div>
+      <dd>思路：查找[、查找ABCD、查找]</dd>
+      <ol>
+        <li>启用通配符</li>
+        <li>查找内容：\[([ABCD])\]</li>
+        <li>替换为：^& ；后面有一个空格</li>
+        <li>替换或全部替换</li>
+      </ol>
+      <div class="demo">把文档中的所有"姓名-电话"格式，改成"电话-姓名"</div>
+      <dd>查找姓名和电话；兑换位置</dd>
+      <dd>使用分组更加方便</dd>
+      <ol>
+        <li>启用通配符</li>
+        <li>查找内容：(姓名)-(电话)</li>
+        <li>替换为：\2-\1</li>
+        <li>替换或全部替换</li>
+      </ol>
+      <dt>特殊字符</dt>
+      <dd>可以单独使用</dd>
+      <dd>也可以配合通配符一起使用</dd>
+      <figure>
+        <img src="./imgs/home23.png" alt="h">
+        <figcaption>特殊字符</figcaption>
+      </figure>
+    </dl>
+    <div id="footer"></div>
+  </div>
+  <script src="/utils/custom/footer.js"></script>
+</body>
+
+</html>
