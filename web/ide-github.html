@@ -57,9 +57,14 @@ git remote set-url origin git@github.com:yourusername/yourproject.git
 git remote set-url gitee git@gitee.com:yourusername/yourproject.git</pre>
         <li>测试链接；如果不测试，会在第一次提交的时候，进行测试</li>
         <pre>
-# 测试 GitHub
+# 测试 GitHub 默认密钥
 ssh -T git@github.com
+Hi glplaman! You've successfully authenticated, but GitHub does not provide shell access.
 
+#测试 GitHub 指定密钥
+$ ssh -T git@github.com -i ~/.ssh/id_ed25519
+Hi glplamanoffice/glplamanoffice.github.io! You've successfully authenticated, but GitHub does not provide shell access.</pre>
+        <pre>
 # 测试 Gitee
 ssh -T git@gitee.com</pre>
       </ol>
@@ -82,6 +87,34 @@ ssh -T git@gitee.com</pre>
           </tr>
         </tbody>
       </table>
+      <dt>多账号应用</dt>
+      <ol>
+        <li>账号 glplaman：指定 SSH 为 id_ed54414，已部署</li>
+        <li>账号 glplaboy：指定 SSH 为 id_ed75716，已部署</li>
+        <li>在 .ssh 中创建 config，用以区分哪个账号匹配哪个密钥对</li>
+        <pre>
+# glplaman 账号
+Host github-glplaman
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed54414
+  IdentitiesOnly yes
+
+# glplaman 账号
+Host github-glplaboy
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed75716
+  IdentitiesOnly yes
+      </pre>
+        <li>测试别名</li>
+        <pre>
+$ ssh -T git@github-glplaman
+Hi glplaman! You've successfully authenticated, but GitHub does not provide shell access.
+
+$ ssh -T git@github-glplaboy
+Hi glplaboy/glplaboy.github.io! You've successfully authenticated, but GitHub does not provide shell access.</pre>
+      </ol>
     </dl>
     <div id="footer"></div>
   </div>
