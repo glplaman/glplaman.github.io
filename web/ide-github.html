@@ -44,31 +44,26 @@
       <dd>人话：设置本机绑定 SSH 密钥，实现免密登陆，建议安排</dd>
       <dd>一个 SSH 密钥对，可以支持多个仓库</dd>
       <dd>也可以单独为每个仓库创建密钥对</dd>
+      <div class="demo">基本过程(以仓库 glplaman.github.io.git 为例)</div>
       <ol>
-        <li>生成 SSH 密钥对；-t：key 类型；-C：注释</li>
-        <pre>ssh-keygen -t ed25519 -C "Gitee SSH Key"</pre>
-        <li>添加 SSH 公钥</li>
-        <li>配置远程仓库</li>
+        <li>使用 CMD 或 Bash 生成 SSH 密钥对；-t：key 类型；-C：注释</li>
+        <pre>ssh-keygen -t ed25519 -C "glplaman SSH Key"</pre>
+        <li>在 Github 的仓库 glplaman.github.io.git → setting 中，添加 SSH 公钥</li>
+        <li>在仓库的 Bash 中配置远程仓库</li>
         <pre>
 # GitHub
-git remote set-url origin git@github.com:yourusername/yourproject.git
-
-# Gitee
-git remote set-url gitee git@gitee.com:yourusername/yourproject.git</pre>
+git remote set-url origin git@github.com:glplaman/glplaman.github.io.git</pre>
         <li>测试链接；如果不测试，会在第一次提交的时候，进行测试</li>
         <pre>
 # 测试 GitHub 默认密钥
 ssh -T git@github.com
-Hi glplaman! You've successfully authenticated, but GitHub does not provide shell access.
-
-#测试 GitHub 指定密钥
+Hi glplaman! You've successfully authenticated, but GitHub does not provide shell access.</pre>
+        <pre>
+#测试 GitHub 指定密钥；使用参数 i（Identity File）；假设生成的密钥为 id_ed25519
 $ ssh -T git@github.com -i ~/.ssh/id_ed25519
 Hi glplamanoffice/glplamanoffice.github.io! You've successfully authenticated, but GitHub does not provide shell access.</pre>
-        <pre>
-# 测试 Gitee
-ssh -T git@gitee.com</pre>
       </ol>
-      <table>
+      <table style="max-width: 650px;">
         <caption>密钥 key</caption>
         <thead>
           <tr>
@@ -107,13 +102,16 @@ Host github-glplaboy
   IdentityFile ~/.ssh/id_ed75716
   IdentitiesOnly yes
       </pre>
-        <li>测试别名</li>
+        <li>分别测试别名；也可以在一个 Bash 中测试</li>
         <pre>
 $ ssh -T git@github-glplaman
 Hi glplaman! You've successfully authenticated, but GitHub does not provide shell access.
 
 $ ssh -T git@github-glplaboy
 Hi glplaboy/glplaboy.github.io! You've successfully authenticated, but GitHub does not provide shell access.</pre>
+        <li>分别修改仓库的原有url</li>
+        <pre>$ git remote set-url origin git@github-glplaman:glplaman/glplaman.github.io.git</pre>
+        <pre>$ git remote set-url origin git@github-glplaboy:glplaboy/glplaboy.github.io.git</pre>
       </ol>
     </dl>
     <div id="footer"></div>
