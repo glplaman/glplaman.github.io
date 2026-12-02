@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>实验 套接字 Socket</title>
+  <link rel="stylesheet" href="../css/drill.css">
+  <base target="_blank">
+</head>
+
+<body>
+  <header></header>
+  <div class="w">
+    <h1>套接字</h1>
+    <h4>Socket</h4>
+    <dl class="container">
+      <dt>实验内容</dt>
+      <dd>套接字通信</dd>
+      <dt>实验目的</dt>
+      <dd>理解 WebSocket 全双工通信机制</dd>
+      <dd>熟悉 WebSocket 的基本工作流程</dd>
+      <dd>掌握 WebSocket 的基本实现</dd>
+      <dt>实验类型</dt>
+      <dd>验证型</dd>
+      <dt>实验环境</dt>
+      <dd>Node.js</dd>
+      <dd>Google Chrome</dd>
+      <dd>Vs Code / Notepad</dd>
+      <dt>前置知识</dt>
+      <table>
+        <caption>相关介绍</caption>
+        <thead>
+          <tr>
+            <th>item</th>
+            <th>descr</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>WebSocket </td>
+            <td>了解 WebSocket 协议与 HTTP 的区别（长连接、双向通信），熟悉浏览器的 WebSocket API</td>
+          </tr>
+          <tr>
+            <td>Node.js </td>
+            <td>能运行基本的 Node.js 脚本；熟悉 require 引入模块；了解 URL 或 url.parse() 的基本使用</td>
+          </tr>
+          <tr>
+            <td>JavaScript </td>
+            <td>掌握 JSON.stringify / JSON.parse 数据序列化；熟悉 DOM 节点操作（createElement、appendChild）</td>
+          </tr>
+          <tr>
+            <td>浏览器 API </td>
+            <td>熟悉 encodeURIComponent 和 decodeURIComponent 解决中文及特殊字符传参问题</td>
+          </tr>
+          <tr>
+            <td>HTML/CSS </td>
+            <td>了解基本的 Flex 布局（可选），用于构建聊天日志的滚动容器</td>
+          </tr>
+        </tbody>
+      </table>
+      <dt>实验思路</dt>
+      <dt>实验步骤</dt>
+      <ul>
+        <figure>
+          <img src="./imgs/ws0.png" alt="ws">
+          <figcaption>项目结构</figcaption>
+        </figure>
+        <li>创建项目文件夹 webSocket 并使用文本编辑器打开</li>
+        <li>按 CTRL + ~，打开命令行窗口 CLI</li>
+        <li>初始化项目，核心是生成了包管理文件 package.json</li>
+        <pre>npm init -y</pre>
+        <li>安装 webSocket 依赖</li>
+        <pre>npm i ws</pre>
+        <li>创建客户端文件 client.html</li>
+        <pre>
+&lt;!DOCTYPE html>
+&lt;html lang="en">
+
+&lt;head>
+  &lt;meta charset="UTF-8">
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
+  &lt;title>Client&lt;/title>
+  &lt;style>
+    .wrap {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      margin: 100px auto 0;
+      background-color: #f1f2f3;
+      padding: 10px;
+    }
+
+    .disconnected {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #f40;
+    }
+
+    .connected {
+      background-color: #0f0;
+    }
+
+    ul {
+      height: 300px;
+      overflow-y: auto;
+      background-color: #fff;
+      margin: 0;
+    }
+  &lt;/style>
+&lt;/head>
+
+&lt;body>
+  &lt;div class="wrap">
+    &lt;h1>WebSocket Client&lt;/h1>
+    &lt;div id="status" class="disconnected">&lt;/div>
+    &lt;div>
+      &lt;button id="btnConnect">Connect&lt;/button>
+      &lt;button id="btnDisconnect" disabled>Disconnect&lt;/button>
+    &lt;/div>
+    &lt;div>
+      &lt;input id="inputMsg" placeholder="Press enter to send" disabled />
+      &lt;button id="btnSend" disabled>Send&lt;/button>
+    &lt;/div>
+    &lt;ul id="log">&lt;/ul>
+  &lt;/div>
+  &lt;script>
+    // vars
+    const statusEl = document.getElementById('status');
+    const logEl = document.getElementById('log');
+    const inputEl = document.getElementById('inputMsg');
+    const btnConnect = document.getElementById('btnConnect');
+    const btnDisconnect = document.getElementById('btnDisconnect');
+    const btnSend = document.getElementById('btnSend');
+    let socket = null;
+
+
+    // events
+    btnConnect.addEventListener('click', connect);
+    btnDisconnect.addEventListener('click', disconnect);
+    btnSend.addEventListener('click', sendMessage);
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    // fns
+    function appendLog(text, type = 'server') {
+      const li = document.createElement('li');
+      li.className = `msg ${type}`;
+      li.textContent = text;
+      logEl.prepend(li)
+      // logEl.insertBefore(li, logEl.firstChild);
+      // logEl.appendChild(li);
+      // logEl.scrollTop = logEl.scrollHeight;
+      // logEl.scrollTop = 0;
+    }
+
+    function setConnected(isConnected) {
+      statusEl.classList.toggle('connected', isConnected)
+      inputEl.disabled = !isConnected;
+      btnSend.disabled = !isConnected;
+      btnConnect.disabled = isConnected;
+      btnDisconnect.disabled = !isConnected;
+    }
+
+    function sendMessage() {
+      const text = inputEl.value.trim();
+      if (!text || !socket || socket.readyState !== WebSocket.OPEN) return;
+      socket.send(text);
+      appendLog(text, 'client');
+      inputEl.value = '';
+      inputEl.focus();
+    }
+
+    function disconnect() {
+      if (socket) {
+        // close()会触发侦听
+        socket.close();
+      }
+    }
+
+    function connect() {
+      if (socket) return;
+
+      // 1. 创建连接（生产环境应使用 wss:// 加密连接）
+      socket = new WebSocket('ws://localhost:8080');
+
+      // 2. 连接成功后的回调
+      socket.addEventListener('open', () => {
+        appendLog('连接已建立', 'server');
+        setConnected(true);
+      });
+
+      // 3. 接收服务器消息
+      // 如果服务器发的是 JSON 字符串，可以解析：
+      // const data = JSON.parse(event.data);
+      socket.addEventListener('message', (event) => {
+        // 服务端发的是 JSON 字符串，这里解析
+        let data;
+        try {
+          data = JSON.parse(event.data);
+          console.log('----------------', data);
+
+        } catch (e) {
+          appendLog('收到非 JSON 消息: ' + event.data, 'server');
+          return;
+        }
+
+        if (data.type === 'welcome') {
+          appendLog(data.text, 'server');
+        } else if (data.type === 'echo') {
+          appendLog(data.text, 'server');
+        } else if (data.type === 'broadcast') {
+          appendLog(data.text, 'broadcast');
+        } else {
+          appendLog('未知消息类型: ' + event.data, 'server');
+        }
+      });
+
+      // 4. 处理错误
+      socket.addEventListener('error', (error) => {
+        appendLog('WebSocket 错误', 'server');
+        console.error('WebSocket 错误:', error);
+      });
+
+      // 5. 关闭
+      socket.addEventListener('close', () => {
+        appendLog('连接已关闭', 'server');
+        setConnected(false);
+        socket = null;
+      });
+    }
+
+    // 6. 需要时主动关闭连接
+    // socket.close();
+  &lt;/script>
+&lt;/body>
+
+&lt;/html></pre>
+        <li>创建服务器端文件 server.js</li>
+        <pre>
+const { WebSocketServer } = require('ws');
+
+const wss = new WebSocketServer({ port: 8080 });
+
+wss.on('connection', (ws) => {
+  console.log('有客户端连接进来了');
+
+  // 连接建立后，主动推一条欢迎消息
+  ws.send(JSON.stringify({ type: 'welcome', text: '欢迎连接 WebSocket 服务器' }));
+
+  // 收到客户端消息
+  ws.on('message', (data) => {
+    const text = data.toString();
+    console.log('收到客户端消息:', text);
+
+    // 回一条给这个客户端
+    ws.send(JSON.stringify({ type: 'echo', text: `服务端已收到: ${text}` }));
+
+    // 广播给所有客户端（包括自己）
+    wss.clients.forEach((client) => {
+      if (client.readyState === client.OPEN) {
+        client.send(JSON.stringify({ type: 'broadcast', text: `广播: ${text}` }));
+      }
+    });
+  });
+
+  // 客户端断开
+  ws.on('close', () => {
+    console.log('客户端已断开');
+  });
+});
+
+console.log('WebSocket 服务端已启动: ws://localhost:8080');</pre>
+        <li>开启服务器</li>
+        <pre>node server.js</pre>
+        <li>切换至 client.html，右键单击，使用浏览器打开</li>
+        <figure>
+          <img src="./imgs/ws1.png" alt="ws">
+          <figcaption>未连接</figcaption>
+        </figure>
+        <figure>
+          <img src="./imgs/ws2.png" alt="ws">
+          <figcaption>已连接</figcaption>
+        </figure>
+        <figure>
+          <img src="./imgs/ws3.png" alt="ws">
+          <figcaption>通信</figcaption>
+        </figure>
+        <figure>
+          <img src="./imgs/ws4.png" alt="ws">
+          <figcaption>断开连接</figcaption>
+        </figure>
+      </ul>
+      <dt>拓展与思考</dt>
+      <dd>多用户管理</dd>
+    </dl>
+    <div id="footer"></div>
+  </div>
+  <script src="/utils/custom/footer.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client</title>
+  <style>
+    .wrap {
+      position: relative;
+      width: 100%;
+      max-width: 650px;
+      margin: 100px auto 0;
+      background-color: #f1f2f3;
+      padding: 10px;
+    }
+
+    .disconnected {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #f40;
+    }
+
+    .connected {
+      background-color: #0f0;
+    }
+
+    ul {
+      height: 300px;
+      overflow-y: auto;
+      background-color: #fff;
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <h1>WebSocket Client</h1>
+    <div id="status" class="disconnected"></div>
+    <div>
+      <button id="btnConnect">Connect</button>
+      <button id="btnDisconnect" disabled>Disconnect</button>
+    </div>
+    <div>
+      <input id="inputMsg" placeholder="Press enter to send" disabled />
+      <button id="btnSend" disabled>Send</button>
+    </div>
+    <ul id="log"></ul>
+  </div>
+  <script>
+    // vars
+    const statusEl = document.getElementById('status');
+    const logEl = document.getElementById('log');
+    const inputEl = document.getElementById('inputMsg');
+    const btnConnect = document.getElementById('btnConnect');
+    const btnDisconnect = document.getElementById('btnDisconnect');
+    const btnSend = document.getElementById('btnSend');
+    let socket = null;
+
+
+    // events
+    btnConnect.addEventListener('click', connect);
+    btnDisconnect.addEventListener('click', disconnect);
+    btnSend.addEventListener('click', sendMessage);
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    // fns
+    function appendLog(text, type = 'server') {
+      const li = document.createElement('li');
+      li.className = `msg ${type}`;
+      li.textContent = text;
+      logEl.prepend(li)
+      // logEl.insertBefore(li, logEl.firstChild);
+      // logEl.appendChild(li);
+      // logEl.scrollTop = logEl.scrollHeight;
+      // logEl.scrollTop = 0;
+    }
+
+    function setConnected(isConnected) {
+      statusEl.classList.toggle('connected', isConnected)
+      inputEl.disabled = !isConnected;
+      btnSend.disabled = !isConnected;
+      btnConnect.disabled = isConnected;
+      btnDisconnect.disabled = !isConnected;
+    }
+
+    function sendMessage() {
+      const text = inputEl.value.trim();
+      if (!text || !socket || socket.readyState !== WebSocket.OPEN) return;
+      socket.send(text);
+      appendLog(text, 'client');
+      inputEl.value = '';
+      inputEl.focus();
+    }
+
+    function disconnect() {
+      if (socket) {
+        // close()会触发侦听
+        socket.close();
+      }
+    }
+
+    function connect() {
+      if (socket) return;
+
+      // 1. 创建连接（生产环境应使用 wss:// 加密连接）
+      socket = new WebSocket('ws://localhost:8080');
+
+      // 2. 连接成功后的回调
+      socket.addEventListener('open', () => {
+        appendLog('连接已建立', 'server');
+        setConnected(true);
+      });
+
+      // 3. 接收服务器消息
+      // 如果服务器发的是 JSON 字符串，可以解析：
+      // const data = JSON.parse(event.data);
+      socket.addEventListener('message', (event) => {
+        // 服务端发的是 JSON 字符串，这里解析
+        let data;
+        try {
+          data = JSON.parse(event.data);
+          console.log('----------------', data);
+
+        } catch (e) {
+          appendLog('收到非 JSON 消息: ' + event.data, 'server');
+          return;
+        }
+
+        if (data.type === 'welcome') {
+          appendLog(data.text, 'server');
+        } else if (data.type === 'echo') {
+          appendLog(data.text, 'server');
+        } else if (data.type === 'broadcast') {
+          appendLog(data.text, 'broadcast');
+        } else {
+          appendLog('未知消息类型: ' + event.data, 'server');
+        }
+      });
+
+      // 4. 处理错误
+      socket.addEventListener('error', (error) => {
+        appendLog('WebSocket 错误', 'server');
+        console.error('WebSocket 错误:', error);
+      });
+
+      // 5. 关闭
+      socket.addEventListener('close', () => {
+        appendLog('连接已关闭', 'server');
+        setConnected(false);
+        socket = null;
+      });
+    }
+
+    // 6. 需要时主动关闭连接
+    // socket.close();
+  </script>
+</body>
+
+</html>

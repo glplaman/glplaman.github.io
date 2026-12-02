@@ -193,9 +193,8 @@
         <dd>伪首部：源IP地址、目标IP地址、IP协议号17、UDP长度和填充</dd>
         <dd>校验内容：伪首部 + UDP首部 + UDP数据</dd>
         <dd>可选
-          <p>如果不使用，就填充0x0000</p>
-          <p>如果使用，计算的结果是1，就填 0xFFFF</p>
-          <p>如果使用，计算的结果是0，就强制填 0xFFFF</p>
+          <p>如果不使用，填充 0x0000</p>
+          <p>如果使用，计算的结果是0，就强制填 0xFFFF；其它情况，计算结果是什么就填什么</p>
         </dd>
         <!-- IP 层的目标：确保“分组路由正确” -->
         <figure>
@@ -209,7 +208,7 @@
         <ul>
           <li>填上伪首部：不是真正发送的数据，仅用于 UDP 检验和的计算</li>
           <li>全0填充校验和字段</li>
-          <li>伪首部+首部+数据三部分采用二进制反码求和</li>
+          <li>伪首部+首部+数据三部分采用 <strong>二进制反码</strong> 求和</li>
           <li>求和结果填入校验和字段并发送UDP报文</li>
           <li>注意：最高进位必须加进去</li>
         </ul>
@@ -219,9 +218,17 @@
           <li>伪首部 + 首部 + 数据三部分采用二进制反码求和</li>
           <li>结果全为 1 则无差错；否则丢弃</li>
         </ul>
-        <div class="tips">
-          <p>二进制反码求和：在二进制加法的基础上多了一个规则：产生的进位 Carry，不丢弃，而是加到最低位（第0位）- 循环进位 End-around Carry</p>
-          <p>运算过程：按位相加 → 循环进位 → 最终取反</p>
+        <div class="demo">二进制反码求和
+          <p>在二进制加法的基础上多了一个规则：产生的进位 Carry，不丢弃，而是加到最低位（第0位）- 循环进位 End-around Carry</p>
+          <p>运算过程：二进制按位相加 → 循环进位 → 最终取反</p>
+        </div>
+        <div class="txt-indent">
+          <p>0x4500 → 0100 0101 0000 0000</p>
+          <p>0x003C → 0000 0000 0011 1100</p>
+          <p>0x1A2B → 0001 1010 0010 1011</p>
+          <p>求和 = 0101 1111 0110 0111</p>
+          <p>求反 = 1010 0000 1001 1000</p>
+          <p>结果 = 0xA098</p>
         </div>
         <div class="demo"> 主机 153.19.8.104 在端口 1087 向主机 171.3.14.11 所在端口 13 的进程通信，求校验和的计算</div>
         <dd>数据准备</dd>
@@ -396,6 +403,11 @@
           data, padded with zero octets at the end (if necessary) to make a
           multiple of two octets.</p>
       </div>
+      <div class="demo">翻译</div>
+      <p>If the computed checksum is zero, it is transmitted as all ones (the
+        equivalent in one's complement arithmetic). An all zero transmitted
+        checksum value means that the transmitter generated no checksum (for
+        debugging or for higher level protocols that don't care).</p>
       <div class="demo">Extending Reading：<a href="https://networkencyclopedia.com/user-datagram-protocol-udp/">User
           Datagram
           Protocol (UDP) <span class="iconfont icon-share"></span></a></div>
