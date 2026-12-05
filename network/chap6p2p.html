@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>对等连接通信 P2P</title>
+  <link rel="stylesheet" href="/css/reset.css">
+  <base target="_blank">
+</head>
+
+<body>
+  <div class="w">
+    <header>
+      <h1>对等连接通信</h1>
+      <span>&commat;P2P</span>
+    </header>
+    <dl>
+      <dt>概述 Overview</dt>
+      <dd>Point To Point</dd>
+      <dd>对等连接通信</dd>
+      <dd>没有或只有少数固定服务器</dd>
+      <dd>绝大多数的主机通信时，不区分服务请求方和服务提供方</dd>
+      <dd>每个主机既是客户又是服务器</dd>
+      <dd>从通信本质上看仍然是使用客户服务器方式</dd>
+      <dt>内容分发网络 CDN</dt>
+      <div class="demo"><a href="https://www.bootcdn.cn/" class="link">Boot CDN</a></div>
+      <div class="demo"><a href="https://developers.weixin.qq.com/miniprogram/dev/wxcloudservice/wxcloud/"
+          class="link">微信云开发</a>
+      </div>
+      <dt>场景 Scenario</dt>
+      <dd>文件分发：文件都是在普通/对等互联网用户之间传输</dd>
+      <dd>实时音频视频</dd>
+      <dd>视频会议</dd>
+      <dd>数据库系统</dd>
+      <dd>特定的应用</dd>
+      <dt>发展 Development</dt>
+      <dd>第一代 集中目录服务器</dd>
+      <dd>第二代 全分布式结构</dd>
+      <dd>第三代 分散定位和分散传输</dd>
+      <dt>第一代 具有集中目录服务器</dt>
+      <dd>集中存放管理资源</dd>
+      <dd>使用者只要查找目录服务器，就可知道应从何处获取资源</dd>
+      <dd>特点
+        <p>可靠性差 Reliability Issues</p>
+        <p>性能瓶颈 Scalability and Performance Bottleneck</p>
+        <p>知识产权侵权 Copyright Infringement</p>
+      </dd>
+
+      <div class="demo">Napster</div>
+      <dd>Napster 最早使用 P2P 技术，提供免费下载 MP3 音乐</dd>
+      <dd>Napster 将所有音乐文件的索引信息都集中存放在 Napster 目录服务器中</dd>
+      <dd>用户要及时向 Napster 的目录服务器报告自己存有的音乐文件</dd>
+      <dd>Napster 文件定位集中，文件传输分散</dd>
+      <figure>
+        <img src="./imgs/p2p0.png" alt="p2p">
+        <figcaption>Napster 工作过程</figcaption>
+      </figure>
+      <ol>
+        <li>主机 X 向目录服务器 Napster 发出请求，查询谁有 MP3#</li>
+        <li>目录服务器 Napster 检索后发现 A有、B有，C有，回复主机 X，并给出对应的下载地址</li>
+        <li>主机 X 可以随机选择或根据策略选择其中一个目标主机，建立 P2P</li>
+        <li>目标主机发送 MP3# 给主机 X</li>
+      </ol>
+      <div class="demo"><a href="https://www.unocero.com/noticias/nuevo-walkman-de-sony/" class="link">Nuevo Walkman de
+          Sony</a></div>
+      <figure>
+        <img src="./imgs/walkman-b170.jpg" alt="p2p">
+        <figcaption>随身听 Walkman</figcaption>
+      </figure>
+      <dt>第二代 具有全分布式结构 Distributed</dt>
+      <div class="demo">Gnutella</div>
+      <dd>Gnutella 是第二代 P2P 文件共享程序</dd>
+      <dd>采用全分布方法定位内容的 P2P 文件共享应用程序</dd>
+      <dd>Gnutella 与 Napster 最大的区别：不使用集中式的目录服务器，使用洪泛法在大量 Gnutella 用户之间进行查询。为了不使查询的通信量过大，Gnutella
+        设计了一种有限范围的洪泛查询，减少了倾注到互联网的查询流量，但也影响到查询定位的准确性</dd>
+      <dt>第三代 分散定位和分散传输</dt>
+      <dd>常用应用软件
+        <p>电骡 eMule</p>
+        <p>比特洪流 Bit Torrent</p>
+        <p>马子 Maze</p>
+        <p>迅雷 Xunlei</p>
+        <p>KaZaA</p>
+      </dd>
+    </dl>
+    <h2>比特洪流 Bit Torrent</h2>
+    <dl>
+      <dd>2001，Brahm Cohen开发</dd>
+      <dt>概念 Concept</dt>
+      <div>1. 洪流 torrent</div>
+      <dd>BitTorrent 所有对等方集合</dd>
+      <div>2. 文件块 chunk</div>
+      <dd>下载文件的数据单元，长度固定不变</dd>
+      <dd>每个对等方拥有的文件块不尽相同</dd>
+      <dd>对等方通过TCP周期性的向对等方索取文件块列表，并据此向对等方请求自己缺失的文件块，最后组装称完整的文件</dd>
+      <div>3. 追踪器 tracker</div>
+      <dd>基础设施节点；管理对等用户</dd>
+      <div>4. 相邻对等方 neighboring peers</div>
+      <dd>所有建立连接的对等方</dd>
+      <dd>在追踪器 tracker 登记/注册</dd>
+      <dd>周期向追踪器 tracker 汇报</dd>
+      <dd>加入洪流、离开洪流任意</dd>
+      <dd>无私用户：下载完成后仍然提供文件块</dd>
+      <dd>自私用户：下载完成后立即退出洪流</dd>
+      <dt>策略 Strategy</dt>
+      <dd>请求：最稀有优先 rarest first：优先请求副本少的文件块</dd>
+      <dd>响应：最高速率优先；优先满足请求速率高的对等方</dd>
+      <div class="demo">对等方之间文件块的传输</div>
+      <dd>A 向 B、C、D请求文件块</dd>
+      <dd>B 向 C、D 发送文件块</dd>
+      <dd>C、D 互相发送文件块</dd>
+      <figure>
+        <img src="./imgs/p2p1.png" alt="p2p">
+        <figcaption>对等方之间文件块的传输</figcaption>
+      </figure>
+      <dd>请求：A 向 C 请求稀有文件块2</dd>
+      <dd>发送：凡当前以最高数据率向 A 传送文件块的某相邻对等方，A 就优先把所请求的文件块传送给它</dd>
+      <dd>几点说明
+        <p>链接建立后，通过维护邻居库存清单，可以知道对等方有什么文件快</p>
+        <p>如果多个对等方都具备稀有文件快，则优先响应速率最快的那个请求</p>
+      </dd>
+    </dl>
+    <h2>文件分发</h2>
+    <dl>
+      <dt>传输速率 bit/s</dt>
+      <dd>下载 d/download：从互联网传送数据到主机</dd>
+      <dd>上传 u/upload：从主机向互联网传送，也称上载</dd>
+      <dt>C/S 方式</dt>
+      <div>1. 服务器</div>
+      <dd>服务器是唯一数据源，必须为每个客户端发送完整文件 F bit</dd>
+      <dd>总发送数据量就是 N 倍的文件大小 N×F bit</dd>
+      <dd>从服务器端考虑，所有客户端分发完毕的最短时间 T<sub>CS</sub> ≥ N×F÷u<sub>s</sub></dd>
+      <div>2. 客户端</div>
+      <dd>下载速率为 d，则 T<sub>CS</sub> = F÷d</dd>
+      <dd>最慢的下载速率为 d<sub>min</sub>，则 T<sub>CS</sub> = F÷d<sub>min</sub></dd>
+      <dd>无论客户端下载速率 d<sub>n</sub> 多大，服务器始终是瓶颈，所有主机都下载完文件 F 的 <strong>最少时间</strong> 是：</dd>
+      <dd>受主机数量 N 影响较大</dd>
+      <div class="formula">
+        <img src="./imgs/p2p2.png" alt="p2p">
+      </div>
+      <div class="demo">已知服务器上传速率 u<sub>s</sub> = 30Mbps； 客户端 N = 10，其中 9 个客户端 d = 100Mbps，1 个客户端 d = 2Mbps； 文件 F = 15Gb
+      </div>
+      <dd>答：</dd>
+      <div class="txt-indent">
+        <p>服务器总上传时间：10×15Gb÷30Mbps = 5000s</p>
+        <p>最慢客户端下载时间：15Gb÷2Mbps = 7500s</p>
+        <p>整体完成时间 = max(5000s, 7500s) = 7500s，因为那个慢客户端拖后腿</p>
+      </div>
+      <figure>
+        <img src="./imgs/bucket.png" alt="p2p">
+        <figcaption>水桶效应</figcaption>
+      </figure>
+      <dt>P2P 方式</dt>
+      <dd>服务器：文件分发的最少时间 F÷u<sub>s</sub></dd>
+      <dd>最慢主机：下载文件的最少时间 F÷d<sub>min</sub></dd>
+      <dd>要让 N 个主机都收到完整的文件 F，整个系统至少需要产生 N×F 的数据量</dd>
+      <dd>所有主机都可参与上传 - 多个数据源，系统总上传能力为服务器和各主机上传能力之和</dd>
+      <div class="formula">
+        <img src="./imgs/p2p4.png" alt="p2p">
+      </div>
+      <dd>文件分发的最少时间不可能小于 N×F÷u<sub>T</sub></dd>
+      <dd>所有主机都下载完文件 F 的 <strong>最少时间</strong> 的下限</dd>
+      <div class="formula">
+        <img src="./imgs/p2p3.png" alt="p2p">
+      </div>
+      <dd>每个对等端u相同</dd>
+      <div class="formula">
+        <img src="./imgs/p2p5.png" alt="p2p">
+      </div>
+      <div class="demo">设所有的对等方的上传速率都是 u，并且 F÷u = 1 小时，下载速率 d 不小于服务器的上传速率；服务器的上传速率 u<sub>s</sub> = 10u</div>
+      <div>当 N = 30，使用 C/S 和 P2P 分发文件，最少时间分别是多少？</div>
+      <dd>答：</dd>
+      <div class="txt-indent">
+        <p></p>
+        <p>C/S = max( NF÷u<sub>s</sub>, F÷d<sub>min</sub> )</p>
+        <p>= max( 30F÷10u, F÷u )</p>
+        <p>= max( 3, 1 )</p>
+        <p>最少时间 3 小时</p>
+        <p>P2P = ≥ max( F÷u<sub>s</sub> , F÷d<sub>min</sub>, N×F÷u<sub>T</sub> )</p>
+        <p>= ≥ max( F÷10u , F÷d, 30×F÷40u )</p>
+        <p>= ≥ max( 0.1, ?, 0.75 )</p>
+        <p>最少时间 0.75 小时</p>
+      </div>
+
+      <div class="demo">[T6-14] F = 15 Gbit；服务器 u<sub>s</sub> = 30 Mbps；每个对等方 d = 2Mbps, u = 300 Kbps</div>
+      <div>计算 N = 10 和 N = 1000 时，使用 C/S 和 P2P 分发文件，最少时间分别是多少？</div>
+      <dd>答：</dd>
+      <div class="txt-indent">
+        <p>1. N = 10</p>
+        <p>T<sub>CS</sub> = max( 10F÷u<sub>s</sub>, F÷d<sub>min</sub> )</p>
+        <p>= max( 10*15Gb÷30Mbps, 15Gb÷2Mbps )</p>
+        <p>= max( 5000s, 7500s)</p>
+        <p>= 7500s</p>
+        <p>T<sub>P2P</sub> ≥ max( F÷u<sub>s</sub> , F÷d<sub>min</sub>, N×F÷u<sub>T</sub> )</p>
+        <P>= max( 15Gb/30Mbps, 15Gb/2Mbps, 10*15Gb/(30Mbps + 10*300Kbps) )</P>
+        <P>= max( 500s, 7500s, 4545.45s )</P>
+        <p>= 7500s</p>
+        <p>2. N = 1000</p>
+        <p>T<sub>CS</sub>= max( NF÷u<sub>s</sub>, F÷d<sub>min</sub> ) </p>
+        <p>= max( 1000*15Gb÷30Mbps, 15Gb÷2Mbps )</p>
+        <p>= 500 000s</p>
+        <p>T<sub>P2P</sub> ≥ max( F÷u<sub>s</sub> , F÷d<sub>min</sub>, N×F÷u<sub>T</sub> )</p>
+        <P>= max( 15Gb/30Mbps, 15Gb/2Mbps, 1000*15Gb/(30Mbps + 10*300Kbps) )</P>
+        <P>= max( 500s, 7500s, 45454.5s )</P>
+        <p>= 45454.5s</p>
+      </div>
+      <div class="tips">
+        <p>C/S：一个人扛下了所有；人越多，他越累，时间越长；线性增加</p>
+        <p>P2P：众人拾柴火焰高；虽然人多了总活儿也多了，但干活的人也多了，所以整体进度并没有被拖垮</p>
+      </div>
+    </dl>
+    <div id="footer"></div>
+    <script src="/utils/custom/footer.js"></script>
+  </div>
+</body>
+
+</html>

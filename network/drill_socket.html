@@ -24,9 +24,9 @@
       <dt>实验类型</dt>
       <dd>验证型</dd>
       <dt>实验环境</dt>
-      <dd>Node.js</dd>
-      <dd>Google Chrome</dd>
-      <dd>Vs Code / Notepad</dd>
+      <dd><a href="https://nodejs.org/zh-cn" class="link">Node.js</a>(必选)</dd>
+      <dd>浏览器 <a href="https://www.google.cn/intl/zh-cn/chrome/" class="link">Google Chrome</a></dd>
+      <dd>文本编辑器 <a href="https://code.visualstudio.com/" class="link">Vs Code</a></dd>
       <dt>前置知识</dt>
       <table>
         <caption>相关介绍</caption>
@@ -50,28 +50,33 @@
             <td>掌握 JSON.stringify / JSON.parse 数据序列化；熟悉 DOM 节点操作（createElement、appendChild）</td>
           </tr>
           <tr>
-            <td>浏览器 API </td>
-            <td>熟悉 encodeURIComponent 和 decodeURIComponent 解决中文及特殊字符传参问题</td>
-          </tr>
-          <tr>
             <td>HTML/CSS </td>
             <td>了解基本的 Flex 布局（可选），用于构建聊天日志的滚动容器</td>
+          </tr>
+          <tr>
+            <td>API </td>
+            <td>熟悉 encodeURIComponent 和 decodeURIComponent 解决中文及特殊字符传参问题</td>
           </tr>
         </tbody>
       </table>
       <dt>实验思路</dt>
+      <ol>
+        <li>创建客户端 C</li>
+        <li>创建服务器端 S</li>
+        <li>客户端请求；服务器端响应</li>
+      </ol>
       <dt>实验步骤</dt>
-      <ul>
+      <ol>
         <figure>
           <img src="./imgs/ws0.png" alt="ws">
           <figcaption>项目结构</figcaption>
         </figure>
-        <li>创建项目文件夹 webSocket 并使用文本编辑器打开</li>
+        <li>创建项目文件夹 webSocket 并使用 Vs Code 打开</li>
         <li>按 CTRL + ~，打开命令行窗口 CLI</li>
         <li>初始化项目，核心是生成了包管理文件 package.json</li>
         <pre>npm init -y</pre>
         <li>安装 webSocket 依赖</li>
-        <pre>npm i ws</pre>
+        <pre>npm install ws</pre>
         <li>创建客户端文件 client.html</li>
         <pre>
 &lt;!DOCTYPE html>
@@ -278,7 +283,7 @@ wss.on('connection', (ws) => {
 console.log('WebSocket 服务端已启动: ws://localhost:8080');</pre>
         <li>开启服务器</li>
         <pre>node server.js</pre>
-        <li>切换至 client.html，右键单击，使用浏览器打开</li>
+        <li>切换至 client.html，右键单击，使用 Chrome 打开</li>
         <figure>
           <img src="./imgs/ws1.png" alt="ws">
           <figcaption>未连接</figcaption>
@@ -295,7 +300,7 @@ console.log('WebSocket 服务端已启动: ws://localhost:8080');</pre>
           <img src="./imgs/ws4.png" alt="ws">
           <figcaption>断开连接</figcaption>
         </figure>
-      </ul>
+      </ol>
       <dt>拓展与思考</dt>
       <dd>多用户管理</dd>
     </dl>

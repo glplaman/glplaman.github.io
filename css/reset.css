@@ -45,7 +45,7 @@ body {
   background-color: var(--bg-color);
   color: var(--txt-color);
   text-align: justify;
-  counter-reset: tbl-sn img-sn;
+  counter-reset: tbl-sn img-sn formula-sn;
   min-height: 100vh;
   line-height: 2;
 }
@@ -339,6 +339,21 @@ strong,
   font-family: 'iconfont';
   color: var(--warn-color);
   font-size: 18px;
+}
+
+.formula {
+  width: 350px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  counter-increment: formula-sn;
+  margin: var(--p-m-g) auto;
+}
+
+.formula::after {
+  content: '(公式' counter(formula-sn)')';
+  font-style: italic;
+  font-size: 12px;
 }
 
 .tips {

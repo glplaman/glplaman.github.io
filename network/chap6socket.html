@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>套接字 Socket</title>
+  <link rel="stylesheet" href="/css/reset.css">
+  <base target="_blank">
+</head>
+
+<body>
+  <div class="w">
+    <header>
+      <h1>套接字</h1>
+      <span>&commat;Socket</span>
+    </header>
+    <dl>
+      <dt>应用程序接口 API</dt>
+      <dd>Application Programming Interface</dd>
+      <dd>操作系统 OS 提供的系统函数</dd>
+      <dd>应用程序 App 通过调用这些函数来使用标准的系统服务</dd>
+      <figure>
+        <img src="./imgs/ws7.png" alt="ws">
+        <figcaption>系统调用 System Call</figcaption>
+      </figure>
+      <div class="demo">C 中的 API</div>
+      <pre>printf("%d\n", num)</pre>
+      <div class="demo">Python 中的 API</div>
+      <pre>print('hi,there')</pre>
+      <div class="demo">JavaScript 中的 API</div>
+      <pre>System.out.println("hi,there");</pre>
+      <div class="demo">JavaScript 中的 API</div>
+      <pre>console.log('hi,there')</pre>
+      <dt>套接字 Socket</dt>
+      <dd>Berkeley UNIX 操作系统定义了一种 API，它又称为套接字接口 (socket interface)</dd>
+      <dd>微软公司在其操作系统中采用了套接字接口 API，形成了一个稍有不同的 API，并称之为 Windows Socket</dd>
+      <dd>AT&T 为其 UNIX 系统 V 定义了一种 API，简写为 TLI (Transport Layer Interface)</dd>
+      <dd>套接字基于 <a href="./chap5port.html" class="link">四元组</a> 通信</dd>
+      <figure>
+        <img src="./imgs/ws8.png" alt="ws">
+        <figcaption>应用程序和传输层之间的接口</figcaption>
+      </figure>
+      <figure>
+        <img src="./imgs/ws6.png" alt="ws">
+        <figcaption>调用 Socket 创建套接字</figcaption>
+      </figure>
+    </dl>
+    <h2>系统调用过程 Procedure</h2>
+    <dl>
+      <dt>连接建立</dt>
+      <dd>服务器端
+        <p>绑定 bind：IP、Port</p>
+        <p>监听 listen</p>
+        <p>接受 accept 并 创建描述符 Socket Descriptor</p>
+      </dd>
+      <dd>客户端
+        <p>connect：IP、Port</p>
+      </dd>
+      <dt>数据传输</dt>
+      <dd>发送数据 send：描述符 Socket Descriptor，发送数据空间地址 Address、数据长度 Length</dd>
+      <dd>接受数据 recv：描述符 Socket Descriptor，接受缓冲区空间地址 Address、接受缓冲区空间长度 Length</dd>
+      <dt>连接释放</dt>
+      <dd>close：描述符 Socket Descriptor</dd>
+      <figure>
+        <img src="./imgs/ws5.png" alt="ws">
+        <figcaption>Socket 调用过程</figcaption>
+      </figure>
+    </dl>
+    <div id="footer"></div>
+    <script src="/utils/custom/footer.js"></script>
+  </div>
+</body>
+
+</html>
