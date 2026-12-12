@@ -10,6 +10,10 @@
     header {
       background-image: url(https://networkencyclopedia.com/wp-content/uploads/2019/08/Destination-address-an-essencial-guide.webp);
     }
+
+    table {
+      max-width: 500px;
+    }
   </style>
 </head>
 
@@ -40,10 +44,12 @@
       <dd>答：</dd>
       <!-- <p>132 = 128 + 4</p> -->
       <div class="txt-indent">
-        <p>212.56.132.0/24 → 212.56.1000 0100.0</p>
-        <p>212.56.133.0/24 → 212.56.1000 0101.0</p>
-        <p>212.56.134.0/24 → 212.56.1000 0110.0</p>
-        <p>212.56.135.0/24 → 212.56.1000 0111.0</p>
+        <p>根据地址掩码判断可能相同的长度</p>
+        <p>方便起见，只转换不同的部分为二进制</p>
+        <p>212.56.132.0/24 → 212.56.<strong>1000 01</strong>00.0</p>
+        <p>212.56.133.0/24 → 212.56.<strong>1000 01</strong>01.0</p>
+        <p>212.56.134.0/24 → 212.56.<strong>1000 01</strong>10.0</p>
+        <p>212.56.135.0/24 → 212.56.<strong>1000 01</strong>11.0</p>
         <p>共同前缀：212.56.1000 01xx.y</p>
         <p>&therefore;聚合路由为：212.56.132.0/22</p>
       </div>
@@ -55,59 +61,42 @@
         <p>方便起见，只转换不同的部分为二进制</p>
       </div>
       <table>
-        <tr>
-          <td>CIDR1</td>
-          <td>172</td>
-          <td>1</td>
-          <td><span class="warn">0000 0100</span></td>
-          <td><span class="warn">1</span>000 0000</td>
-        </tr>
-        <tr>
-          <td>CIDR2</td>
-          <td>172</td>
-          <td>1</td>
-          <td><span class="warn">0000 0100</span></td>
-          <td><span class="warn">0</span>000 0000</td>
-        </tr>
-        <tr>
-          <td>CIDR3</td>
-          <td>172</td>
-          <td>1</td>
-          <td><span class="warn">0000 0101</span></td>
-          <td>0000 0000</td>
-        </tr>
-        <tr>
-          <td>CIDR4</td>
-          <td>172</td>
-          <td>1</td>
-          <td><span class="warn">0000 0110</span></td>
-          <td>0000 0000</td>
-        </tr>
-        <tr>
-          <td>CIDR5</td>
-          <td>172</td>
-          <td>1</td>
-          <td><span class="warn">0000 0111</span></td>
-          <td>0000 0000</td>
-        </tr>
-        <tr>
-          <td>相同前缀</td>
-          <td>172</td>
-          <td>1</td>
-          <td>0000 01xx</td>
-          <td>xxxx xxxx</td>
-        </tr>
-        <tr>
-          <td>聚合路由</td>
-          <td>172</td>
-          <td>1</td>
-          <td>4</td>
-          <td>0</td>
-        </tr>
-        <tr>
-          <td>CIDR</td>
-          <td colspan="4">172.1.4.0/22</td>
-        </tr>
+        <thead>
+          <tr>
+            <th>Network</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CIDR1</td>
+            <td>172.1.<span class="warn">0000 0100</span>.<span class="warn">1</span>000 0000</td>
+          </tr>
+          <tr>
+            <td>CIDR2</td>
+            <td>172.1.<span class="warn">0000 0100</span>.<span class="warn">0</span>000 0000</td>
+          </tr>
+          <tr>
+            <td>CIDR3</td>
+            <td>172.1.<span class="warn">0000 0101</span>.0000 0000</td>
+          </tr>
+          <tr>
+            <td>CIDR4</td>
+            <td>172.1.<span class="warn">0000 0110</span>.0000 0000</td>
+          </tr>
+          <tr>
+            <td>CIDR5</td>
+            <td>172.1.<span class="warn">0000 0111</span>.0000 0000</td>
+          </tr>
+          <tr>
+            <td>相同前缀</td>
+            <td>172.1.0000 01xx.xxxx xxxx</td>
+          </tr>
+          <tr>
+            <td>聚合路由</td>
+            <td>172.1.4.0/22</td>
+          </tr>
+        </tbody>
       </table>
       <div class="demo"> 已知路由器中的3条路由分别如下。请问是否可以聚合成为一条路由？如果可以，请写出聚合后的路由；如果不可以，请说明原因。
         <br>202.3.6.0/24
@@ -117,27 +106,26 @@
       <dd>答：</dd>
       <dd>各 CIDR 块如由下表</dd>
       <table>
-        <tr>
-          <td>202.3.6.0/24</td>
-          <td>1100 1010</td>
-          <td>3</td>
-          <td>6</td>
-          <td>0</td>
-        </tr>
-        <tr>
-          <td>33.77.6.0/24</td>
-          <td>0010 0001</td>
-          <td>77</td>
-          <td>6</td>
-          <td>0</td>
-        </tr>
-        <tr>
-          <td>101.7.3.0/24</td>
-          <td>0110 0101</td>
-          <td>7</td>
-          <td>3</td>
-          <td>0</td>
-        </tr>
+        <thead>
+          <tr>
+            <th>Network</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>202.3.6.0/24</td>
+            <td>1100 1010.3.6.0</td>
+          </tr>
+          <tr>
+            <td>33.77.6.0/24</td>
+            <td>0010 0001.77.6.0</td>
+          </tr>
+          <tr>
+            <td>101.7.3.0/24</td>
+            <td>0110 0101.7.3.0</td>
+          </tr>
+        </tbody>
       </table>
       <dd>&because; 无相同前缀</dd>
       <dd>&therefore; 不能聚合路由</dd>
@@ -151,91 +139,57 @@
       <div class="demo">已知5个 CIDR 地址块分别如下：206.0.68.0/23、206.0.70.0/24、206.0.71.0/25、206.0.71.128/25，求聚合网络。</div>
       <p>根据地址掩码判断可能相同的长度</p>
       <table>
-        <tr>
-          <td>IP1</td>
-          <td>206</td>
-          <td>0</td>
-          <td><span class="warn">0100 010</span> 0</td>
-          <td>0000 0000</td>
-        </tr>
-        <tr>
-          <td>IP2</td>
-          <td>206</td>
-          <td>0</td>
-          <td><span class="warn">0100 0110</span></td>
-          <td>0000 0000</td>
-        </tr>
-        <tr>
-          <td>IP3</td>
-          <td>206</td>
-          <td>0</td>
-          <td><span class="warn">0100 0111</span></td>
-          <td><span class="warn">0</span>000 0000</td>
-        </tr>
-        <tr>
-          <td>IP4</td>
-          <td>206</td>
-          <td>0</td>
-          <td><span class="warn">0100 0111</span></td>
-          <td><span class="warn">1</span>000 0000</td>
-        </tr>
-        <tr>
-          <td>相同前缀</td>
-          <td>206</td>
-          <td>0</td>
-          <td>0100 01xx</td>
-          <td>xxxx xxxx</td>
-        </tr>
-        <tr>
-          <td>聚合路由</td>
-          <td>206</td>
-          <td>0</td>
-          <td>68</td>
-          <td>0</td>
-        </tr>
-        <tr>
-          <td>CIDR</td>
-          <td colspan="4">206.0.68.0/22</td>
-        </tr>
+        <thead>
+          <tr>
+            <th>Network</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>IP1</td>
+            <td>206.0.<span class="warn">0100 010</span> 0.0000 0000</td>
+          </tr>
+          <tr>
+            <td>IP2</td>
+            <td>206.0.<span class="warn">0100 0110</span>.0000 0000</td>
+          </tr>
+          <tr>
+            <td>IP3</td>
+            <td>206.0.<span class="warn">0100 0111</span>.<span class="warn">0</span>000 0000</td>
+          </tr>
+          <tr>
+            <td>IP4</td>
+            <td>206.0.<span class="warn">0100 0111</span>.<span class="warn">1</span>000 0000</td>
+          </tr>
+        </tbody>
       </table>
+      <dd>&because; 有相同前缀：206.0.0100 01xx.xxxx xxxx</dd>
+      <dd>&therefore; 可以聚合路由：206.0.68.0/22</dd>
       <div class="demo">已知路由器中的2条路由分别如下。请问是否可以聚合成为一条路由？如果可以，请写出聚合后的路由；如果不可以，请说明原因。
       </div>
       <p>192.168.16.0/25 192.168.16.193</p>
       <p>192.168.16.128/26 192.168.16.193</p>
       <table>
-        <tr>
-          <td>192.168.16.0/25</td>
-          <td>192</td>
-          <td>168</td>
-          <td>16</td>
-          <td>0000 0000</td>
-        </tr>
-        <tr>
-          <td>192.168.16.128/26</td>
-          <td>192</td>
-          <td>168</td>
-          <td>16</td>
-          <td>1000 0000</td>
-        </tr>
-        <tr>
-          <td>相同前缀</td>
-          <td>192</td>
-          <td>168</td>
-          <td>16</td>
-          <td>xxxx xxxx</td>
-        </tr>
-        <tr>
-          <td>聚合路由</td>
-          <td>192</td>
-          <td>168</td>
-          <td>16</td>
-          <td>0</td>
-        </tr>
-        <tr>
-          <td>CIDR</td>
-          <td colspan="4">192.168.16.0/24 192.168.16.193</td>
-        </tr>
+        <thead>
+          <tr>
+            <th>Network</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>192.168.16.0/25</td>
+            <td>192.168.16.0000 0000</td>
+          </tr>
+          <tr>
+            <td>192.168.16.128/26</td>
+            <td>192.168.16.1000 0000</td>
+          </tr>
+        </tbody>
       </table>
+      <dd>&because; 有相同前缀：192.168.16.xxxx xxxx</dd>
+      <dd>&therefore; 可以聚合路由：192.168.16.0/24</dd>
       <div class="demo">某路由表中有，其目的网络地址分别为：35.230.32.0/21、35.230.40.0/21、35.230.48.0/21和35.230.56.0/21，将这4条路由聚合后的目的网络是（）。
       </div>
       <div>A：35.230.0.0/19</div>

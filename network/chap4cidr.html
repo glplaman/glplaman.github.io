@@ -28,7 +28,7 @@
       <dd>CIDR - Classless Inter-Domain Routing</dd>
       <dd>采用 <strong>地址掩码</strong> 标识 IP 对应的网络
         <p>网络前缀 prefix：n位，标识网络；全1</p>
-        <p>主机号：32-n 位，标识主机；全0</p>
+        <p>主机号 Host ID：32-n 位，标识主机；全0</p>
       </dd>
       <dd>消除了地址分类和子网划分的概念，重新归于 2 级结构</dd>
       <dd>更加有效、灵活的 IP 地址分配，提高了 IP 地址的利用率</dd>
@@ -67,17 +67,17 @@
         </thead>
         <tbody>
           <tr>
-            <td>A类</td>
+            <td>A</td>
             <td>255.0.0.0</td>
             <td>255.0.0.0/8</td>
           </tr>
           <tr>
-            <td>B类</td>
+            <td>B</td>
             <td>255.255.0.0</td>
             <td>255.255.0.0/16</td>
           </tr>
           <tr>
-            <td>C类</td>
+            <td>C</td>
             <td>255.255.255.0</td>
             <td>255.255.255.0/24</td>
           </tr>
@@ -102,8 +102,8 @@
       <dd>网络前缀20位</dd>
       <dd>地址掩码中1的位数是20，其他为0</dd>
       <dd>IP 地址中，前 20 位是网络前缀；其它 32 - 20 = 12 位是主机部分</dd>
-      <dd>IP 地址中，将主机部分全置0，就是网络地址</dd>
-      <dd>IP 地址中，将主机部分全置1，就是广播地址</dd>
+      <dd>IP 地址中，将主机部分全置0，就是网络地址 128.14.32.0</dd>
+      <dd>IP 地址中，将主机部分全置1，就是广播地址 128.14.47.255</dd>
       <table>
         <caption>128.14.35.7/20 CIDR 地址块细节</caption>
         <tbody>
@@ -168,7 +168,7 @@
         <p>= 140.120.80.0</p>
         <p>最小地址：140.120.80.0/20</p>
         <p>最大地址：140.120.0101 1111.1111 1111 = 140.120.95.255/20</p>
-        <p>共有：2<sup>32-20</sup> = 2<sup>12</sup> = 2<sup>2</sup>2<sup>10</sup> = 4×2<sup>10</sup> = 4×1024 = 4096</p>
+        <p>共有：2<sup>32-20</sup> = 2<sup>12</sup> = 2<sup>2</sup>2<sup>10</sup> = 4×2<sup>10</sup> = 4×1024 = 4096个</p>
         <p>相当于C类地址：2<sup>12</sup>/2<sup>8</sup> = 2<sup>4</sup> = 16个</p>
       </div>
       <div class="demo">[T179 T4-16] 某单位分配到一个地址块 14.24.74.0/24。该单位需要用到3个子网。对这3个地址块的要求如下。请给出地址块的分配方案。
@@ -178,36 +178,42 @@
       </div>
       <div>答：</div>
       <div class="txt-indent">
+        <p>属于变长子网划分 VLSM</p>
         <p>子网1地址：120</p>
         <p>子网2地址：60</p>
         <p>子网3地址：10</p>
         <p>共需要地址：120 + 60 + 10 = 190</p>
         <p>地址块共有地址：2<sup>32-24</sup> = 2<sup>8</sup> = 256 > 190，能满足3个子网的要求</p>
-        <p>子网1：主机位至少 <span class="warn">7</span> 位：2<sup>7</sup> = 128 > 120；对应的网络前缀 <span class="warn">25</span></p>
-        <p>子网2：主机位至少 <span class="warn">6</span> 位：2<sup>6</sup> = 64 > 60；对应的网络前缀 <span class="warn">26</span></p>
-        <p>子网2：主机位至少 <span class="warn">4</span> 位：2<sup>4</sup> = 16 > 10；对应的网络前缀 <span class="warn">28</span></p>
+        <p>子网1：主机位至少 <span class="warn">7</span> 位：2<sup>7</sup> = 128 > 120；对应的网络前缀 32-7 = <span class="warn">25</span>
+        </p>
+        <p>子网2：主机位至少 <span class="warn">6</span> 位：2<sup>6</sup> = 64 > 60；对应的网络前缀 32-6 = <span class="warn">26</span>
+        </p>
+        <p>子网2：主机位至少 <span class="warn">4</span> 位：2<sup>4</sup> = 16 > 10；对应的网络前缀 32-4 = <span class="warn">28</span>
+        </p>
         <p>优先分配用户多的子网，依次分配子网1、子网2和子网3</p>
         <p>14.24.74.0/24网络地址：14.24.74.0000 0000</p>
-        <p>子网1：14.24.74.0/25</p>
+        <p>子网1：14.24.74.0/25（128个地址）</p>
         <p>网络地址：14.24.74.0 <span class="warn">000 0000</span> = 14.24.74.0</p>
         <p>最小主机地址：14.24.74.0 <span class="warn">000 0001</span> = 14.24.74.1</p>
         <p>最大主机地址：14.24.74.0 <span class="warn">111 1110</span> = 14.24.74.126</p>
         <p>广播地址：14.24.74.0 <span class="warn">111 1111</span> = 14.24.74.127</p>
-        <p>子网2：14.24.74.128/26</p>
+        <p>子网2：14.24.74.128/26（64个地址）</p>
         <p>网络地址：14.24.74.10 <span class="warn">00 0000</span> = 14.24.74.128</p>
         <p>最小主机地址：14.24.74.10 <span class="warn">00 0001</span> = 14.24.74.129</p>
         <p>最大主机地址：14.24.74.10 <span class="warn">11 1110</span> = 14.24.74.190</p>
         <p>广播地址：14.24.74.10 <span class="warn">11 1111</span> = 14.24.74.191</p>
-        <p>子网2：14.24.74.192/28</p>
+        <p>子网2：14.24.74.192/28（16个地址）</p>
         <p>网络地址：14.24.74.1100 <span class="warn">0000</span> = 14.24.74.192</p>
         <p>最小主机地址：14.24.74.1100 <span class="warn">0001</span> = 14.24.74.193</p>
         <p>最大主机地址：14.24.74.1100 <span class="warn">1110</span> = 14.24.74.206</p>
         <p>广播地址：14.24.74.1100 <span class="warn">1111</span> = 14.24.74.207</p>
       </div>
-      <dt>特殊的 CIDR 地址块</dt>
-      <dd>网络前缀位数 n =32，全部是前缀，没有主机，称为主机路由 - 发给特定主机如路由器的数据</dd>
-      <dd>网络前缀位数 n = 31，主机号只有1位，所以只有2个 IP 地址，没有终端主机；用于点对点链路(无编号网络)</dd>
-      <dd>网络前缀位数 n = 0，IP 地址也为0，即：0.0.0.0/0，称默认路由</dd>
+      <dt>主机路由</dt>
+      <dd>网络前缀位数 n =32，全部是前缀，没有主机 - 发给特定主机如路由器的数据</dd>
+      <dt>默认路由</dt>
+      <dd>网络前缀位数 n = 0，IP 地址也为0，即：0.0.0.0/0</dd>
+      <dt>无编号网络</dt>
+      <dd>网络前缀位数 n = 31，主机号只有1位，所以只有2个 IP 地址，没有终端主机；用于点对点链路</dd>
     </dl>
     <h2>Summary & Homework</h2>
     <dl>
@@ -360,131 +366,96 @@
       </figure>
       <dd>属于变长子网划分 VLSM</dd>
       <dt>[阶段1]</dt>
-      <dd>1. 需要几个网？</dd>
-      <table>
-        <caption>网络数量和各子网需求</caption>
-        <tbody>
-          <tr>
-            <td>网络数量</td>
-            <td>4+1</td>
-          </tr>
-        </tbody>
-      </table>
-      <dd>2. 每个子网各需要多个IP地址？</dd>
-      <table>
+      <dd>需要网络：<strong>4+1 = 5 </strong> 个</dd>
+      <dd>每个子网各需要的IP地址数量见下表，共计 <strong>69个</strong> 地址</dd>
+      <table style="max-width: 800px;">
         <caption>各子网需求</caption>
-        <tbody>
+        <thead>
           <tr>
-            <td>子网号</td>
-            <td>主机个数</td>
-            <td>路由端口个数</td>
-            <td>IP地址个数</td>
+            <th>No</th>
+            <th>Host</th>
+            <th>Port</th>
+            <th>Total</th>
           </tr>
+        </thead>
+        <tbody>
+
           <tr>
-            <td>1</td>
+            <td>Net1</td>
             <td>6</td>
             <td>1</td>
             <td>6+1+2=9</td>
           </tr>
           <tr>
-            <td>2</td>
+            <td>Net2</td>
             <td>25</td>
             <td>1</td>
             <td>25+1+2=28</td>
           </tr>
           <tr>
-            <td>3</td>
+            <td>Net3</td>
             <td>12</td>
             <td>1</td>
             <td>12+1+2=15</td>
           </tr>
           <tr>
-            <td>4</td>
+            <td>Net4</td>
             <td>10</td>
             <td>1</td>
             <td>10+1+2=13</td>
           </tr>
           <tr>
-            <td>5</td>
+            <td>Net5</td>
             <td>0</td>
             <td>2</td>
             <td>0+2+2=4</td>
           </tr>
-          <tr>
-            <td colspan="3">合计</td>
-            <td>69</td>
-          </tr>
         </tbody>
       </table>
       <dt>[阶段2]</dt>
-      <dd>1. 给定地址块的容量的多大？</dd>
-      <dd>2. 是否满足需要？</dd>
-      <table>
-        <caption>地址块容量</caption>
-        <tbody>
-          <tr>
-            <td>网络前缀</td>
-            <td>24 bits</td>
-          </tr>
-          <tr>
-            <td>主机位</td>
-            <td>32-24=8 bits</td>
-          </tr>
-          <tr>
-            <td>主机数量</td>
-            <td>2<sup>8</sup>=256 个</td>
-          </tr>
-          <tr>
-            <td>用户数量</td>
-            <td>9+28+15+13+4=69 个</td>
-          </tr>
-          <tr>
-            <td>结论</td>
-            <td>256 > 69；地址块够用</td>
-          </tr>
-        </tbody>
-      </table>
+      <dd>给定地址块的容量：2<sup>32-24</sup> = 2<sup>8</sup> =256 > 69，满足需要</dd>
       <dt>[阶段3]</dt>
-      <dd>1. 每个子网各需要多个位主机号？</dd>
-      <dd>2. 对应的网络前缀是多少位？</dd>
-      <table>
-        <caption>各子网网络前缀</caption>
+      <dd>每个子网对应的网络前缀和主机位</dd>
+      <table style="max-width: 800px;">
+        <caption>各子网网络前缀和主机位</caption>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Number</th>
+            <th>Prefix</th>
+            <th>Host</th>
+          </tr>
+        </thead>
         <tbody>
           <tr>
-            <td>子网号</td>
-            <td>IP地址个数</td>
-            <td>主机位</td>
-            <td>网络前缀</td>
-          </tr>
-          <tr>
-            <td>1</td>
+            <td>Net1</td>
             <td>9</td>
-            <td>4 bit</td>
-            <td>28 bit</td>
-          </tr>
-          <tr>
-            <td>2</td>
             <td>28</td>
-            <td>5 bit</td>
-            <td>27 bit</td>
-          </tr>
-          <tr>
-            <td>3</td>
-            <td>15</td>
-            <td>4 bit</td>
-            <td>28 bit</td>
-          </tr>
-          <tr>
             <td>4</td>
-            <td>13</td>
-            <td>4 bit</td>
-            <td>28 bit</td>
           </tr>
           <tr>
+            <td>Net2</td>
+            <td>28</td>
+            <td>27</td>
             <td>5</td>
+          </tr>
+          <tr>
+            <td>Net3</td>
+            <td>15</td>
+            <td>28</td>
             <td>4</td>
-            <td>2 bit</td>
-            <td>30 bit</td>
+          </tr>
+          <tr>
+            <td>Net4</td>
+            <td>13</td>
+            <td>28</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>Net5</td>
+            <td>4</td>
+            <td>30</td>
+            <td>2</td>
           </tr>
         </tbody>
       </table>
@@ -492,172 +463,112 @@
       <dd>优先分配地址多的网络</dd>
       <dd>每个块的起点位置应是块大小的整数倍</dd>
       <dd>分配方案并不唯一</dd>
-      <table>
+      <table style="max-width: 800px;">
         <caption>各子网划分详情</caption>
         <tr>
           <td>CIDR</td>
           <td colspan="5">218.75.230.0/24</td>
         </tr>
         <tr>
-          <td rowspan="5">子网2</td>
+          <td rowspan="5">Net2</td>
+          <td>218.75.230.0</td>
           <td>网络号</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>0</td>
         </tr>
         <tr>
+          <td>218.75.230.1</td>
           <td>最小主机地址</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>1</td>
         </tr>
         <tr>
+          <td>218.75.230.30</td>
           <td>最大主机地址</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>30</td>
         </tr>
         <tr>
+          <td>218.75.230.31</td>
           <td>广播地址</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>31</td>
         </tr>
         <tr>
           <td>CIDR地址块</td>
           <td colspan="4">218.75.230.0/27</td>
         </tr>
         <tr>
-          <td rowspan="5">子网1</td>
+          <td rowspan="5">Net1</td>
+          <td>218.75.230.32</td>
           <td>网络号</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>32</td>
         </tr>
         <tr>
+          <td>218.75.230.33</td>
           <td>最小主机地址</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>33</td>
         </tr>
         <tr>
+          <td>218.75.230.46</td>
           <td>最大主机地址</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>46</td>
         </tr>
         <tr>
+          <td>218.75.230.47</td>
           <td>广播地址</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>47</td>
         </tr>
         <tr>
           <td>CIDR地址块</td>
           <td colspan="4">218.75.230.32/28</td>
         </tr>
         <tr>
-          <td rowspan="5">子网3</td>
+          <td rowspan="5">Net3</td>
+          <td>218.75.230.48</td>
           <td>网络号</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>48</td>
         </tr>
         <tr>
+          <td>218.75.230.49</td>
           <td>最小主机地址</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>49</td>
         </tr>
         <tr>
+          <td>218.75.230.62</td>
           <td>最大主机地址</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>62</td>
         </tr>
         <tr>
+          <td>218.75.230.63</td>
           <td>广播地址</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>63</td>
         </tr>
         <tr>
           <td>CIDR地址块</td>
           <td colspan="4">218.75.230.48/28</td>
         </tr>
         <tr>
-          <td rowspan="5">子网4</td>
+          <td rowspan="5">Net4</td>
+          <td>218.75.230.64</td>
           <td>网络号</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>64</td>
         </tr>
         <tr>
+          <td>218.75.230.65</td>
           <td>最小主机地址</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>65</td>
         </tr>
         <tr>
+          <td>218.75.230.78</td>
           <td>最大主机地址</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>78</td>
         </tr>
         <tr>
+          <td>218.75.230.79</td>
           <td>广播地址</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>79</td>
         </tr>
         <tr>
           <td>CIDR地址块</td>
           <td colspan="4">218.75.230.64/28</td>
         </tr>
         <tr>
-          <td rowspan="5">子网5</td>
+          <td rowspan="5">Net5</td>
+          <td>218.75.230.80</td>
           <td>网络号</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>80</td>
         </tr>
         <tr>
+          <td>218.75.230.81</td>
           <td>最小主机地址</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>81</td>
         </tr>
         <tr>
+          <td>218.75.230.82</td>
           <td>最大主机地址</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>82</td>
         </tr>
         <tr>
+          <td>218.75.230.83</td>
           <td>广播地址</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>83</td>
         </tr>
         <tr>
           <td>CIDR地址块</td>
@@ -666,24 +577,15 @@
         <tr>
           <td rowspan="3">剩余地址</td>
           <td>...</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>84</td>
+          <td>218.75.230.84</td>
         </tr>
         <tr>
-          <td>...</td>
-          <td>...</td>
-          <td>...</td>
           <td>...</td>
           <td>...</td>
         </tr>
         <tr>
           <td>...</td>
-          <td>218</td>
-          <td>75</td>
-          <td>230</td>
-          <td>255</td>
+          <td>218.75.230.255</td>
         </tr>
       </table>
       <dt>Reading</dt>
