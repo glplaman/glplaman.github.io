@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>实验 主机路由 Route Host</title>
+  <link rel="stylesheet" href="../css/drill.css">
+  <base target="_blank">
+</head>
+
+<body>
+  <header></header>
+  <div class="w">
+    <h1>计算机网络实验</h1>
+    <h4>Route Host</h4>
+    <dl>
+      <dd>为问题主机配置主机路由，将其下一条指向空</dd>
+      <dd>使用 null0 虚拟"黑洞"接口，所有发往这里的包都会被丢弃</dd>
+      <dd><a href="./pt/host_route.pkt" download>点击下载PT文件 <span class="iconfont icon-filedownload"></span></a></dd>
+      <ol>
+        <li>搭建拓扑
+          <p>1台路由器 2911</p>
+          <p>诺干主机</p>
+        </li>
+        <figure>
+          <img src="./imgs/host0.png" alt="">
+          <figcaption>网络拓扑</figcaption>
+        </figure>
+        <li>配置主机 IP 地址
+          <p>PC0：192.168.1.10，255.255.255.0，网关：192.168.1.1</p>
+          <p>PC0：192.168.2.10，255.255.255.0，网关：192.168.2.1</p>
+        </li>
+        <li>测试直接路由的连通性：PC0 ping PC1，成功</li>
+        <pre>ping 192.168.2.10</pre>
+        <li>配置主机路由</li>
+        <pre>Router(config)# ip route 192.168.2.10 255.255.255.255 null0</pre>
+        <li>再次测试连通性；失败</li>
+        <li>PC1向PC0发送数据可以成功吗？为什么？</li>
+        <pre>ping 192.168.2.10</pre>
+        <li>删除主机路由</li>
+        <pre>Router(config)# no ip route 192.168.2.10 255.255.255.255 null0</pre>
+        <li>再次测试连通性；成功</li>
+        <pre>ping 192.168.2.10</pre>
+      </ol>
+      <!-- <p>Router：The outgoing interface is a Null interface. The device drops the packet.</p> -->
+      <!-- <p>PC0：The ICMP process received a Host Unreachable message.</p> -->
+    </dl>
+    <div id="footer"></div>
+  </div>
+  <script src="/utils/custom/footer.js"></script>
+</body>
+
+</html>

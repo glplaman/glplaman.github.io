@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>直连路由 Directly Connected Route</title>
+  <link rel="stylesheet" href="/css/reset.css">
+  <base target="_blank">
+</head>
+
+<body>
+  <div class="w">
+    <img src="./imgs/direct-route0.png" alt="">
+    <dl>
+      <dt>概述 Overview</dt>
+      <dd>由路由器 <strong>自动发现</strong> 并添加到其路由表中
+        <p>不需要：手动配置</p>
+        <p>不需要：动态路由协议（如 OSPF、RIP、BGP）获取</p>
+      </dd>
+      <dd>终端主机大多数通过交换机连接到路由器</dd>
+      <dd>也可以直接连接路由器</dd>
+      <figure>
+        <img src="./imgs/n0.png" alt="">
+        <figcaption>直连路由</figcaption>
+      </figure>
+      <dt>特点 Feature</dt>
+      <dd>自动生成</dd>
+      <dd>优先级高</dd>
+      <dd>无需维护</dd>
+      <dd>仅限本地子网</dd>
+      <dd>通常不能手动删除，只能通过关闭接口或移除 IP 地址使其消失</dd>
+      <div class="demo">eNSP 中的直连路由 - Direct</div>
+      <ol>
+        <li>创建网络拓扑并启动设备</li>
+        <figure>
+          <img src="./imgs/direct-route4.png" alt="">
+          <figcaption>网络拓扑</figcaption>
+        </figure>
+        <li>在 AR1 中查看路由表；路由器连接时自动生成的环回口（InLoopBack0）路由/直连主机路由/32</li>
+        <pre>
+[AR1]display ip routing-table 
+Route Flags: R - relay, D - download to fib
+------------------------------------------------------------------------------
+Routing Tables: Public
+         Destinations : 4        Routes : 4        
+
+Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface
+
+      127.0.0.0/8   Direct  0    0           D   127.0.0.1       InLoopBack0
+      127.0.0.1/32  Direct  0    0           D   127.0.0.1       InLoopBack0
+127.255.255.255/32  Direct  0    0           D   127.0.0.1       InLoopBack0
+255.255.255.255/32  Direct  0    0           D   127.0.0.1       InLoopBack0</pre>
+        <li>为连接端口配置IP</li>
+        <pre>[AR1-GigabitEthernet0/0/0]ip address 192.168.1.1 24</pre>
+        <pre>[AR2-GigabitEthernet0/0/0]ip address 192.168.1.2 24</pre>
+        <li>再次查看 AR1 路由表；自动生成的3条直连路由：网段路由（.0/24）、本地主机路由（接口IP/32）、广播主机路由（广播地址/32）</li>
+        <pre>
+[AR1]dis ip routing-table 
+Route Flags: R - relay, D - download to fib
+------------------------------------------------------------------------------
+Routing Tables: Public
+         Destinations : 7        Routes : 7        
+
+Destination/Mask    Proto   Pre  Cost      Flags NextHop         Interface
+
+      127.0.0.0/8   Direct  0    0           D   127.0.0.1       InLoopBack0
+      127.0.0.1/32  Direct  0    0           D   127.0.0.1       InLoopBack0
+127.255.255.255/32  Direct  0    0           D   127.0.0.1       InLoopBack0
+    192.168.1.0/24  Direct  0    0           D   192.168.1.1     GigabitEthernet
+0/0/0
+    192.168.1.1/32  Direct  0    0           D   127.0.0.1       GigabitEthernet
+0/0/0
+  192.168.1.255/32  Direct  0    0           D   127.0.0.1       GigabitEthernet
+0/0/0
+255.255.255.255/32  Direct  0    0           D   127.0.0.1       InLoopBack</pre>
+      </ol>
+      <div class="demo"> PT 中的直连路由 <a href="./pt/direct-route.pkt" download>点击下载PT文件 <span
+            class="iconfont icon-filedownload"></span></a></div>
+      <ol>
+        <li>搭建拓扑
+          <p>1台路由器 2911</p>
+          <p>2台交换机 2960</p>
+          <p>诺干主机</p>
+        </li>
+        <figure>
+          <img src="./imgs/direct-route.png" alt="">
+          <figcaption>网络拓扑</figcaption>
+        </figure>
+        <li>主机配置IP - 使用默认掩码
+          <p>PC0：192.168.1.1/24；网关：192.168.1.254</p>
+          <p>PC1：192.168.2.1/24；网关：192.168.2.254</p>
+        </li>
+        <li>路由器Router0配置IP；开启端口
+          <p>g0/0：192.168.1.254/24</p>
+          <p>g0/1：192.168.2.254/24</p>
+        </li>
+        <figure>
+          <img src="./imgs/direct-route2.png" alt="">
+          <img src="./imgs/direct-route3.png" alt="">
+          <figcaption>Router0路由表</figcaption>
+        </figure>
+        <li>使用监视工具 <span class="iconfont icon-search"></span> 或 CLI 查看路由表；C（Connected）；L是本地路由；也称主机路由</li>
+        <figure>
+          <img src="./imgs/direct-route1.png" alt="">
+          <figcaption>Router0路由表</figcaption>
+        </figure>
+        <li>分别使用模拟模式 Simulation 和实时模式 Realtime 测试PC0和PC1的通信情况</li>
+      </ol>
+      <div>思考：为什么前面2次通信会失败 <span class="iconfont icon-help"></span></div>
+    </dl>
+    <div id="footer"></div>
+    <script src="/utils/custom/footer.js"></script>
+  </div>
+</body>
+
+</html>

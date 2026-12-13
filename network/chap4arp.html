@@ -27,11 +27,11 @@
       <dd>IP 地址存放在 IP 数据报的首部；包括源地址和目的地址</dd>
       <dt>MAC 地址</dt>
       <dd>物理地址</dd>
-      <dd>用于数据链路层</dd>
+      <dd>用于数据链路层寻址</dd>
       <dd>MAC 地址存放在 MAC 帧的首部；包括源地址和目的地址</dd>
       <figure>
         <img src="./imgs/n2.png" alt="">
-        <figcaption>IP vs MAC</figcaption>
+        <figcaption>封装 Encapsulation</figcaption>
       </figure>
       <dt>地址的变化</dt>
       <dd>主机H1和主机H2经过两级路由器R1、R2通信</dd>
@@ -54,8 +54,12 @@
         Entry，用于后续到目的地报文的转发
       </dd>
       <dd>IPv4 中网络层必不可少的协议，不过在 IPv6 中已不再适用，并被邻居发现协议 NDP 所替代</dd>
-      <div class="demo">ARP 缓存表中的动态表项是永久保存的，一旦建立就不会被删除或更新<span class="iconfont icon-help"></span></div>
-      <!-- x -->
+      <dd>路由：根据 IP 地址找到目标主机所在网络</dd>
+      <dd>封帧：根据 MAC 地址找到目标主机</dd>
+      <figure>
+        <img src="./imgs/arp0.png" alt="">
+        <figcaption>协议栈 Stack</figcaption>
+      </figure>
       <dt>分类 Type</dt>
       <dd>ARP 条目分为动态 ARP 和静态 ARP</dd>
       <dd>动态 ARP：
@@ -71,14 +75,7 @@
         <p>攻击报文无法修改此条目的 IP 地址和 MAC 地址的映射关系，从而保护了本设备和指定设备间的正常通信</p>
       </dd>
       <div class="demo">MAC 地址绑定</div>
-      <dt>协议栈需求 Stack</dt>
-      <dd>路由：根据 IP 地址找到目标主机所在网络</dd>
-      <dd>封帧：根据 MAC 地址找到目标主机</dd>
-      <figure>
-        <img src="./imgs/arp0.png" alt="">
-        <figcaption>ARP协议栈</figcaption>
-      </figure>
-      <!-- <img src="../imgs/network/network layer 1/幻灯片7.JPG" alt=""> -->
+
       <dt>过程 Procedure</dt>
       <div class="demo"> H1 发起对 H3 的 ARP 请求</div>
       <figure>
@@ -156,6 +153,8 @@
         <li>ARP 的特点</li>
       </ol>
       <dt>Homework</dt>
+      <div class="demo">ARP 缓存表中的动态表项是永久保存的，一旦建立就不会被删除或更新。（）</div>
+      <!-- x -->
       <div class="demo">ARP 协议的主要功能是将目标主机的 MAC 地址解析为对应的 IP 地址。()</div>
       <!-- x -->
       <div class="demo">ARP 协议仅限在同一个广播域内工作。()</div>

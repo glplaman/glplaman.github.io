@@ -112,30 +112,69 @@
       </table>
       <dt>实验步骤</dt>
       <ol>
-        <li>进入系统视图</li>
-        <li>关闭回显信息</li>
-        <li>更改主机名/命令提示符</li>
+        <li>创建网络拓扑</li>
+        <figure>
+          <img src="./imgs/static0.png" alt="网络拓扑">
+          <figcaption>网络拓扑</figcaption>
+        </figure>
+        <li>查看当前路由表</li>
+        <pre>display ip routing-table</pre>
+        <li>常规操作
+          <p>进入系统视图</p>
+          <p>关闭回显信息</p>
+          <p>更改主机名/命令提示符</p>
+        </li>
         <li>选择端口</li>
         <li>配置IP地址</li>
-        <li>利用 PING 测试网络连通性</li>
-        <li>利用 Wireshark 测试网络连通性</li>
         <li>查看当前路由表</li>
-        <li>配置静态路由</li>
-        <li>利用 PING 测试网络连通性</li>
-        <li>利用 Wireshark 测试网络连通性</li>
+        <li>测试网络连通性
+          <p>PING </p>
+          <p>Wireshark</p>
+        </li>
+        <li>配置静态路由：对端路由及返程路由</li>
+        <pre>[AR1]ip route-static 192.168.2.0 24 192.168.1.254</pre>
+        <pre>[AR1]ip route-static 192.168.1.0 24 192.168.2.254</pre>
         <li>查看当前路由表</li>
+        <li>测试网络连通性
+          <p>PING </p>
+          <p>Wireshark</p>
+        </li>
         <li>其它操作</li>
       </ol>
-      <figure>
-        <img src="./imgs/static0.png" alt="网络拓扑">
-        <figcaption>网络拓扑</figcaption>
-      </figure>
       <dt>拓展练习</dt>
       <dd>加入终端</dd>
-      <dd>调整为默认路由</dd>
+      <figure>
+        <img src="./imgs/static1.png" alt="网络拓扑">
+        <figcaption>网络拓扑</figcaption>
+      </figure>
+      <div class="demo"><a href="./drill_route_s_pt.html" class="link">静态路由配置(PT)</a></div>
+      <div class="demo"><a href="./drill_route_d_pt.html" class="link">默认路由配置(PT)</a></div>
+      <div class="demo">综合运用不同路由，规划并完成网络配置</div>
+      <figure>
+        <img src="./imgs/r13.png" alt="">
+        <figcaption>网络拓扑</figcaption>
+      </figure>
+      <!-- <ol>
+        <li>构建拓扑</li>
+        <li>各主机：
+          <p>H1：分配 IP 地址和默认网关</p>
+          <p>H2：分配 IP 地址和默认网关 <span class="iconfont icon-help"></span></p>
+          <p>H3：分配 IP 地址和默认网关</p>
+        </li>
+        <li>R1
+          <p>端口0：分配 IP 地址</p>
+          <p>端口1：分配 IP 地址</p>
+          <p>配置到网络 128.1.3.64/26 的静态路由</p>
+        </li>
+        <li>R2
+          <p>端口0：分配 IP 地址</p>
+          <p>端口1：分配 IP 地址</p>
+          <p>配置到网络 128.1.2.192/26 的静态路由</p>
+        </li>
+        <li>发简单PDU测试网络连通性并分析先失败后成功的原因</li>
+      </ol> -->
       <dt>实验分析</dt>
       <dt>实验总结</dt>
-      <dt>附录</dt>
     </dl>
     <div id="footer"></div>
   </div>

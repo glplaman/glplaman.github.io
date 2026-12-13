@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>实验 静态路由 Route Static</title>
+  <link rel="stylesheet" href="../css/drill.css">
+  <base target="_blank">
+</head>
+
+<body>
+  <header></header>
+  <div class="w">
+    <h1>计算机网络实验</h1>
+    <h4>Route Static</h4>
+    <dl>
+      <dd><a href="./pt/static-route.pkt" download>点击下载PT文件 <span class="iconfont icon-filedownload"></span></a></dd>
+      <dt>第一部分 网络分析 Analyze</dt>
+      <dd>1号网和3号网直连；2号网和3号网直连；可以自动生成通往彼此的直连路由</dd>
+      <dd>1号网和2号网没有直连，所以不能自动生成通往彼此的直连路由；要实现数据通信，必须指明到达目标网络的路由</dd>
+      <dd>对1号网→2号网，Router0的决策：目标网络是2号网络；输出接口为g0/0/1，下一跳IP地址为192.168.3.2，即 Router1</dd>
+      <dd>对2号网→1号网，Router1的决策：目标网络是1号网络；输出接口为g0/0/1，下一跳IP地址为192.168.3.1，即 Router0</dd>
+      <dd>需配置静态路由：
+        <p>Router0 上配置去往 2号网 的静态路由（下一跳 192.168.3.2）</p>
+        <p>Router1 上配置去往 1号网 的静态路由（下一跳 192.168.3.1）</p>
+      </dd>
+      <dt>第二部分 搭建拓扑</dt>
+      <dd>2台路由器 2911</dd>
+      <dd>2台交换机 2960</dd>
+      <dd>诺干主机</dd>
+      <figure>
+        <img src="./imgs/r0.png" alt="">
+        <figcaption>网络拓扑</figcaption>
+      </figure>
+      <dt>第三部分 路由器IP参考配置 IP Configuration</dt>
+      <dd>Router0</dd>
+      <pre>
+Router(config)# inter g0/0/0
+Router(config-if)# ip address 192.168.1.254 255.255.255.0
+Router(config-if)# no shutdown
+Router(config)# inter g0/0/1
+Router(config-if)# ip address 192.168.3.1 255.255.255.252
+Router(config-if)# no shutdown</pre>
+      <dd>Router1</dd>
+      <pre>
+Router(config)# inter g0/0/0
+Router(config-if)# ip address 192.168.2.254 255.255.255.0
+Router(config-if)# no shutdown
+Router(config)# inter g0/0/1
+Router(config-if)# ip address 192.168.3.2 255.255.255.252
+Router(config-if)# no shutdown</pre>
+      <dd>配置IP完，检查路由器对应的路由表，为空 - 初始状态</dd>
+      <figure>
+        <img src="./imgs/r1.png" alt="">
+        <figcaption>Router0 路由配置前</figcaption>
+      </figure>
+      <figure>
+        <img src="./imgs/r2.png" alt="">
+        <figcaption>Router1 路由配置前</figcaption>
+      </figure>
+      <dt>第四部分 静态路由配置 Route Configuration</dt>
+      <dd>配置路由器的出口路由</dd>
+      <dd>Router0</dd>
+      <pre>
+Router>en
+Router#conf ter
+Router(config)# ip route 192.168.2.0 255.255.255.0 192.168.3.2</pre>
+      <dd>Router1</dd>
+      <pre>
+Router>en
+Router#conf ter
+Router(config)# ip route 192.168.1.0 255.255.255.0 192.168.3.1</pre>
+      <figure>
+        <img src="./imgs/r3.png" alt="">
+        <figcaption>Router0 路由配置后</figcaption>
+      </figure>
+      <figure>
+        <img src="./imgs/r4.png" alt="">
+        <figcaption>Router1 路由配置后</figcaption>
+      </figure>
+      <dt>说明 Tips</dt>
+      <dd>
+        转发端口没有体现：虽然静态路由配置命令中没有直接写出转发端口，但路由器会根据下一跳IP地址，结合自身的直连路由表，自动推导出应该从哪个接口转发。因此，端口信息是隐含的、由系统自动计算得出的，不需要手动指定。这就是为什么配置中看不到端口，但数据仍能正确转发的原因。
+      </dd>
+      <dd>路由机制的一部分</dd>
+      <dd>前2次通信失败，是因为网络初期还没有获取到各主机的MAC地址，所以要先发ARP</dd>
+      <dd>2次失败是因为有2级路由器存在，所以要发2次ARP</dd>
+      <figure>
+        <img src="./imgs/r5.png" alt="">
+        <figcaption>通信准备过程</figcaption>
+      </figure>
+      <dd>也可以在路由器的配置选项卡完成静态路由的创建 - <strong>傻瓜模式</strong>
+        <p>下方会显示相应的命令</p>
+        <p>选择 static 标签页设置静态路由 - 可视化</p>
+      </dd>
+      <figure>
+        <img src="./imgs/r6.png" alt="">
+        <figcaption>通信准备过程</figcaption>
+      </figure>
+    </dl>
+    <div id="footer"></div>
+  </div>
+  <script src="/utils/custom/footer.js"></script>
+</body>
+
+</html>
