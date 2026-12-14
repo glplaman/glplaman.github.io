@@ -33,21 +33,36 @@
       <dt>前置知识</dt>
       <dt>实验步骤</dt>
       <ol>
-        <li>创建拓扑</li>
+        <li>创建网络拓扑</li>
         <figure>
           <img src="./imgs/ftp5.png" alt="http">
-          <figcaption>创建拓扑</figcaption>
+          <figcaption>网络拓扑</figcaption>
         </figure>
-        <li>配置IP地址</li>
+        <li> 配置IP地址
+          <p>Client （后续还要配置DNS服务器的IP）</p>
+          <p>Server</p>
+        </li>
         <li>Server 配置 HttpServer 服务器
           <p>保持默认 80 端口（无法修改）</p>
-          <p>指定网站根目录</p>
+          <p>指定网站根目录（提前准备好或使用普通目录）</p>
           <p>启动服务</p>
         </li>
         <figure>
           <img src="./imgs/http11.png" alt="http">
           <figcaption>Server 配置 HttpServer 服务器</figcaption>
         </figure>
+        <li>Client 使用 IP 访问 HttpServer 服务器</li>
+        <figure>
+          <img src="./imgs/http12.png" alt="http">
+          <figcaption>Client 使用 IP 访问 HttpServer 服务器</figcaption>
+        </figure>
+        <li>使用 Wireshark 在交换机侧抓包查看服务请求过程
+          <p>无DNS</p>
+          <p>TCP三次握手</p>
+          <p>HTTP</p>
+          <p>TCP四次挥手</p>
+          <p>访问一个不存在的资源，查看返回的信息并分析</p>
+        </li>
         <li>Server 配置 DNSServer 服务器
           <p>保持默认 53 端口（无法修改）</p>
           <p>指定网站域名和对应的IP并增加</p>
@@ -57,29 +72,24 @@
           <img src="./imgs/http13.png" alt="http">
           <figcaption>Server 配置 DNSServer 服务器</figcaption>
         </figure>
-        <li>Client 使用 IP 访问 HttpServer 服务器</li>
-        <figure>
-          <img src="./imgs/http12.png" alt="http">
-          <figcaption>Client 使用 IP 访问 HttpServer 服务器</figcaption>
-        </figure>
-        <li>使用 Wireshark 查看使用 IP 访问的过程</li>
+        <li>Client 指定 DNS 服务器的IP（也可在前面一次性配置完毕）</li>
         <li>Client 使用域名访问 HttpServer 服务器</li>
         <figure>
           <img src="./imgs/http14.png" alt="http">
           <figcaption>Client 使用域名访问 HttpServer 服务器</figcaption>
         </figure>
-        <li>使用 Wireshark 查看使用域名访问的过程</li>
-        <li>访问一个不存在的资源，查看返回的信息并分析</li>
-        <pre>
-HTTP/1.1 404 Not Found
-Server: ENSP HttpServer
-Auth: HUAWEI
-Cache-Control: private
-Content-Type: text/html
-Content-Length: 166</pre>
-        <li>仅关闭 DNS 服务器，访问网站，查看返回信息并分析</li>
-        <li>仅关闭 HTTP 服务器，访问网站，查看返回信息并分析</li>
-        <li>分析下面各图可能产生的原因</li>
+        <li>使用 Wireshark 在交换机侧抓包查看服务请求过程
+          <p>有DNS</p>
+          <p>TCP三次握手</p>
+          <p>HTTP</p>
+          <p>TCP四次挥手</p>
+          <p>访问一个不存在的资源，查看返回的信息并分析</p>
+        </li>
+        <li>其它验证
+          <p>仅关闭 DNS 服务器，访问网站，查看返回信息并分析</p>
+          <p>仅关闭 HTTP 服务器，访问网站，查看返回信息并分析</p>
+          <p>分析下面各图可能产生的原因</p>
+        </li>
         <figure>
           <img src="./imgs/http16.png" alt="http">
           <figcaption>抓包1</figcaption>
