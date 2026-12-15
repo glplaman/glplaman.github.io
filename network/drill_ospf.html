@@ -29,14 +29,66 @@
       <dd>eNSP 网络模拟平台</dd>
       <dd>路由器 AR2220 3台</dd>
       <dt>前置知识</dt>
-      <dd>OSPF 进程</dd>
-      <dd>区域 Area</dd>
-      <dd>路由器标识符 Router-id</dd>
-      <dd>lookback 接口</dd>
-      <dd>开销 Cost</dd>
-      <dd>OSPF邻居表</dd>
-      <dd>LSDB 表</dd>
-      <dd>OSPF 路由表</dd>
+      <ol>
+
+        <li>OSPF 进程</li>
+        <li>区域 Area</li>
+        <li>路由器标识符 Router-id</li>
+        <li>lookback 接口
+          <ul>
+            <li>Loopback 不是必须配，但它能让 OSPF 更稳定、更好管理</li>
+            <li>逻辑接口，不是真实网口；没有网线、没有对端设备</li>
+            <li>只要设备正常运行，状态永远 UP，比物理口稳定</li>
+            <li>通常配 32 位掩码（/32），表示一个主机地址，不代表一个网段，因此常用来做 Router-ID</li>
+            <li>Loopback 地址与 Router-ID 取相同值是运维习惯（好记、好排错），不是协议强制要求</li>
+            <li>方便远程管理</li>
+            <li>还能用于 BGP、隧道等场景</li>
+            <li>想让全网访问你的 Loopback，必须把它宣告进 IGP</li>
+          </ul>
+        </li>
+        <li>度量值 Cost
+          <ul>
+            <li>参考带宽÷实际带宽</li>
+            <li>不足1，补到1</li>
+            <li>超过1，仅保留整数</li>
+            <li>一条 OSPF 路由的 Cost 值可以理解为是从目的网段到本路由器沿途所有入接口的 Cost 值累加</li>
+          </ul>
+        </li>
+        <li>OSPF邻居表</li>
+        <pre>display ospf peer</pre>
+        <ul>
+          <li>OSPF 在传递链路状态信息之前，需先建立 OSPF 邻居关系</li>
+          <li>OSPF 的邻居关系通过交互 Hello 报文建立</li>
+          <li>OSPF 邻居表显示了 OSPF 路由器之间的邻居状态</li>
+        </ul>
+        <li>LSDB 表</li>
+        <pre>display ospf lsdb</pre>
+        <li>OSPF 路由表</li>
+        <pre>display ospf routing</pre>
+      </ol>
+      <div class="demo">单区域 OSPF 模板</div>
+      <dd>ospf 1：OSPF 进程号，本地有效</dd>
+      <dd>router-id 1.1.1.1：路由器标识</dd>
+      <dd>area 0：骨干区域</dd>
+      <dd>network 192.168.12.0 0.0.0.255：宣告 192.168.12.0/24 网段</dd>
+      <dd>network 1.1.1.1 0.0.0.0：精确宣告 Loopback 接口</dd>
+      <pre>
+&lt;Huawei&gt; system-view
+[Huawei] sysname AR1
+[AR1] interface GigabitEthernet 0/0/0
+[AR1-GigabitEthernet0/0/0] ip address 192.168.12.1 24
+[AR1-GigabitEthernet0/0/0] quit
+
+[AR1] interface LoopBack 0
+[AR1-LoopBack0] ip address 1.1.1.1 32
+[AR1-LoopBack0] quit
+
+[AR1] ospf 1 router-id 1.1.1.1
+[AR1-ospf-1] area 0
+[AR1-ospf-1-area-0.0.0.0] network 192.168.12.0 0.0.0.255
+[AR1-ospf-1-area-0.0.0.0] network 1.1.1.1 0.0.0.0
+[AR1-ospf-1-area-0.0.0.0] quit
+[AR1-ospf-1] quit</pre>
       <table style="max-width: 650px;">
         <caption>OSPF 常用命令</caption>
         <thead>

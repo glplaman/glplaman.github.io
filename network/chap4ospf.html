@@ -345,63 +345,6 @@
         <p class="bg">更新路由表</p>
       </div> -->
     </dl>
-    <h2>命令 Command</h2>
-    <dl>
-      <dt>OSPF 进程</dt>
-      <dt>区域 Area</dt>
-      <dt>路由器标识符 Router-id</dt>
-      <dt>lookback 接口</dt>
-      <dd>Loopback 不是必须配，但它能让 OSPF 更稳定、更好管理</dd>
-      <dd>逻辑接口，不是真实网口；没有网线、没有对端设备</dd>
-      <ul>
-        <li>只要设备正常运行，状态永远 UP，比物理口稳定</li>
-        <li>通常配 32 位掩码（/32），表示一个主机地址，不代表一个网段，因此常用来做 Router-ID</li>
-        <li>Loopback 地址与 Router-ID 取相同值是运维习惯（好记、好排错），不是协议强制要求</li>
-        <li>方便远程管理</li>
-        <li>还能用于 BGP、隧道等场景</li>
-        <li>想让全网访问你的 Loopback，必须把它宣告进 IGP</li>
-      </ul>
-      <dt>度量值 Cost</dt>
-      <dd>参考带宽÷实际带宽</dd>
-      <dd>不足1，补到1</dd>
-      <dd>超过1，仅保留整数</dd>
-      <dd>一条 OSPF 路由的 Cost 值可以理解为是从目的网段到本路由器沿途所有入接口的 Cost 值累加</dd>
-      <dt>3张表</dt>
-      <dt>OSPF邻居表</dt>
-      <pre>display ospf peer</pre>
-      <ul>
-        <li>OSPF 在传递链路状态信息之前，需先建立 OSPF 邻居关系</li>
-        <li>OSPF 的邻居关系通过交互 Hello 报文建立</li>
-        <li>OSPF 邻居表显示了 OSPF 路由器之间的邻居状态</li>
-      </ul>
-      <dt>LSDB 表</dt>
-      <pre>display ospf lsdb</pre>
-      <dt>OSPF 路由表</dt>
-      <pre>display ospf routing</pre>
-      <div class="demo">单区域 OSPF 模板</div>
-      <dd>ospf 1：OSPF 进程号，本地有效</dd>
-      <dd>router-id 1.1.1.1：路由器标识</dd>
-      <dd>area 0：骨干区域</dd>
-      <dd>network 192.168.12.0 0.0.0.255：宣告 192.168.12.0/24 网段</dd>
-      <dd>network 1.1.1.1 0.0.0.0：精确宣告 Loopback 接口</dd>
-      <pre>
-&lt;Huawei&gt; system-view
-[Huawei] sysname AR1
-[AR1] interface GigabitEthernet 0/0/0
-[AR1-GigabitEthernet0/0/0] ip address 192.168.12.1 24
-[AR1-GigabitEthernet0/0/0] quit
-
-[AR1] interface LoopBack 0
-[AR1-LoopBack0] ip address 1.1.1.1 32
-[AR1-LoopBack0] quit
-
-[AR1] ospf 1 router-id 1.1.1.1
-[AR1-ospf-1] area 0
-[AR1-ospf-1-area-0.0.0.0] network 192.168.12.0 0.0.0.255
-[AR1-ospf-1-area-0.0.0.0] network 1.1.1.1 0.0.0.0
-[AR1-ospf-1-area-0.0.0.0] quit
-[AR1-ospf-1] quit</pre>
-    </dl>
     <h2>Summary & Homework</h2>
     <dl>
       <dt>Summary</dt>

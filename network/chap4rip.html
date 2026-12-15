@@ -758,61 +758,6 @@
         <figcaption>慢收敛</figcaption>
       </figure>
     </dl>
-    <h2>命令 Command</h2>
-    <dl>
-      <dt>配置</dt>
-      <pre>
-Router(config)#router rip                   使用RIP路由协议；默认没有开启RIP路由；
-Router(config-router)#version 2             使用版本2，支持CIDR；版本1不支持；
-Router(config-router)#no auto-summary       取消路由聚合；
-Router(config-router)#network x.x.x.x       设置与相邻网络的动态路由；
-Router(config-router)#network y.y.y.y       设置与相邻网络的动态路由；</pre>
-      <dt>查看</dt>
-      <pre>
-Router>show ip route rip
-  128.1.0.0/26 is subnetted, 2 subnets
-R       128.1.2.128 [120/1] via 128.2.1.1, 00:00:06, GigabitEthernet0/0
-R       128.1.2.192 [120/1] via 128.2.1.1, 00:00:06, GigabitEthernet0/0</pre>
-      <!-- <figure>
-        <img src="./imgs/ripad.png" alt="">
-        <figcaption>管理距离</figcaption>
-      </figure> -->
-      <dt>查看协议</dt>
-      <dd>特权模式下</dd>
-      <pre>
-Router#show ip protocol
-Routing Protocol is "rip"
-Sending updates every 30 seconds, next due in 20 seconds
-Invalid after 180 seconds, hold down 180, flushed after 240
-Outgoing update filter list for all interfaces is not set
-Incoming update filter list for all interfaces is not set
-Redistributing: rip
-Default version control: send version 2, receive 2
-Interface             Send  Recv  Triggered RIP  Key-chain
-GigabitEthernet0/0    22
-GigabitEthernet0/1    22
-Automatic network summarization is not in effect
-Maximum path: 4
-Routing for Networks:
-128.2.0.0
-192.168.1.0
-Passive Interface(s):
-Routing Information Sources:
-Gateway         Distance      Last Update
-128.2.1.1            120      00:00:10
-Distance: (default is 120)</pre>
-      <dt>查看特定路由</dt>
-      <pre>
-Router#show ip route 128.1.2.128
-Routing entry for 128.1.2.128/26
-Known via "rip", distance 120, metric 1
-  Redistributing via rip
-  Last update from 128.2.1.1 on GigabitEthernet0/0, 00:00:09 ago
-  Routing Descriptor Blocks:
-  * 128.2.1.1, from 128.2.1.1, 00:00:09 ago, via GigabitEthernet0/0
-      Route metric is 1, traffic share count is 1</pre>
-      <div class="demo"><a href="./drill_rip.html" class="link">RIP</a></div>
-    </dl>
     <h2>Summary & Homework</h2>
     <dl>
       <dt>Summary</dt>
