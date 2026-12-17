@@ -8,24 +8,6 @@
   <link rel="stylesheet" href="/css/reset.css">
   <base target="_blank">
   <style>
-    .txt-center {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .bg {
-      background-color: #ff4c00;
-      color: #fff;
-      padding: 0 var(--p-m-g);
-      border-radius: 6px;
-    }
-
-    .txt-left td {
-      text-align: left;
-    }
-
     .ospf {
       width: 472px;
       height: 150px;
@@ -49,12 +31,12 @@
 
 <body>
   <div class="w">
-    <img src="./imgs/ospf.png" alt="">
+    <img src="./imgs/ospf.png" alt="ospf">
     <dl>
       <dt>概述 Overview</dt>
       <dd>OSPF Open Shortest Path First，开放最短路径优先
-        <p>开放：协议公开 <a class="link" href="https://www.rfc-editor.org/rfc/rfc2328">RFC 2328 - ipv4</a>、<a class="link"
-            href="https://www.rfc-editor.org/rfc/rfc2740">RFC 2740 - ipv6</a></p>
+        <p>开放：协议公开 <a class="link" href="https://www.rfc-editor.org/rfc/rfc2328">RFC 2328 - IPv4</a>、<a class="link"
+            href="https://www.rfc-editor.org/rfc/rfc2740">RFC 2740 - IPv6</a></p>
         <p>最短路径：采用最短路径优先算法SPF - Dijkstra 提出</p>
       </dd>
       <dd>内部网关协议 IGP，用于在单一自治系统 AS 内路由选择</dd>
@@ -64,28 +46,26 @@
       <dd>支持多路径负载均衡：最多支持等价多路径负载均衡</dd>
       <dd>适用大型网络</dd>
       <figure>
-        <img src="./imgs/ospf5.png" alt="">
+        <img src="./imgs/ospf5.png" alt="ospf">
         <figcaption>IP数据报</figcaption>
       </figure>
-      <dt>分区管理 Area</dt>
-      <dd>OSPF 将网络划分为不同区域 Area
-        <p>每个区域维护自己的拓扑信息，不传播其他区域的详细拓扑</p>
-        <!-- <p>有效减少链路状态数据库 LSDB 大小</p> -->
-        <p>限制路由更新范围，减少网络风暴</p>
-        <!-- <p>链路状态通告 LSA 在区域内泛洪</p> -->
-        <p>提升网络可扩展性与稳定性</p>
-      </dd>
-      <dd>每个区域只知道本区域的网络拓扑</dd>
-      <dd>每个区域分配一个区域标识符 Area ID
-        <p>32 位无符号整数</p>
-        <p>表示为一个十进制数，也可以表示为点分十进制形式</p>
-        <p>Area&nbsp; 0 → 0.0.0.0</p>
-        <p>Area&nbsp; 1 → 0.0.0.1</p>
-        <p>Area 51 → 0.0.0.51</p>
-      </dd>
-      <dt>区域类型 Area Type</dt>
+      <dt>核心概念 Concepts</dt>
+      <dd>1. 分区 Area</dd>
       <ul>
-        <li>骨干区域 Backbone Area (Area 0)：
+        <li>OSPF 将网络划分为不同区域 Area</li>
+        <li>每个区域维护自己的拓扑信息，不传播其他区域的详细拓扑</li>
+        <li>提升网络可扩展性与稳定性</li>
+        <li>每个区域分配一个区域标识符 Area ID；表示方法同IP</li>
+      </ul>
+      <!-- <p>有效减少链路状态数据库 LSDB 大小</p> -->
+      <!-- <p>限制路由更新范围，减少网络风暴</p> -->
+      <!-- <p>链路状态通告 LSA 在区域内泛洪</p> -->
+      <!-- <p>每个区域只知道本区域的网络拓扑</p> -->
+      <pre>Area&nbsp; 0.0.0.0</pre>
+      <pre>Area&nbsp; 0.0.0.1</pre>
+      <dd>2. 区域类型 Area Type</dd>
+      <ul>
+        <li>骨干区域 Backbone Area (Area 0)
           <p>必须存在</p>
           <p>连接所有其他区域的核心区域</p>
           <p>所有非骨干区域间通信都要通过骨干区域 Area0 经区域边界路由器 ABR 转发</p>
@@ -98,55 +78,56 @@
       <figure>
         <img
           src="https://www.firewall.cx/images/stories/ospf-operation-basic-advanced-concepts-ospf-areas-roles-theory-overview1.png"
-          alt="">
+          alt="ospf">
         <figcaption>区域自治系统</figcaption>
       </figure>
 
-      <dt>路由器类型 Classification</dt>
+      <dd>3. 路由器类型 Classification</dd>
       <dd>路由器可以具备多种身份</dd>
-      <dd>自治系统边界路由器 ASBR
-        <p>Autonomous System Border Router</p>
-        <p>连接OSPF域和其他自治系统的路由器，如RIP</p>
-        <p>负责把外部路由（比如 RIP 学到的路由）引入（Redistribute）到 OSPF 网络中</p>
-      </dd>
-      <dd>骨干路由器 Backbone Router
-        <p>至少有一个接口连接到骨干区域 Area 0的路由器</p>
-      </dd>
-      <dd>区域边界路由器 ABR
-        <p>Area Border Router</p>
-        <p>连接连接不同 OSPF 区域</p>
-        <p>维护多个区域的 LSDB</p>
-        <p>在区域间传递路由信息（通过Type 3 LSA）- 路由注入</p>
-        <p>不允许在不同区域之间直接交换Type 1/2 LSA</p>
-      </dd>
-      <dd>内部路由器 Internal Router
-        <p>位于一个区域内部</p>
-        <p>所有接口都在同一区域内的路由器</p>
-        <p>只维护这一个区域的链路状态数据库（LSDB），只了解本区域的拓扑</p>
-      </dd>
+      <ul>
+        <li>自治系统边界路由器 ASBR，Autonomous System Border Router
+          <p>连接OSPF域和其他自治系统的路由器，如RIP</p>
+          <p>负责把外部路由（比如 RIP 学到的路由）引入（Redistribute）到 OSPF 网络中</p>
+        </li>
+        <li>骨干路由器 Backbone Router
+          <p>至少有一个接口连接到骨干区域 Area 0的路由器</p>
+        </li>
+        <li>区域边界路由器 ABR，Area Border Router
+          <p>连接连接不同 OSPF 区域</p>
+          <p>维护多个区域的 LSDB</p>
+          <p>在区域间传递路由信息（通过Type 3 LSA）- 路由注入</p>
+          <p>不允许在不同区域之间直接交换Type 1/2 LSA</p>
+        </li>
+        <li>内部路由器 Internal Router
+          <p>位于一个区域内部</p>
+          <p>所有接口都在同一区域内的路由器</p>
+          <p>只维护这一个区域的链路状态数据库（LSDB），只了解本区域的拓扑</p>
+        </li>
+      </ul>
       <figure>
-        <img src="./imgs/area.png" alt="">
+        <img src="./imgs/area.png" alt="ospf">
         <figcaption>路由器类型</figcaption>
       </figure>
-      <dt>路由器标识符 Router-ID</dt>
-      <dd>用于在一个 OSPF 域中唯一地标识一台路由器</dd>
-      <dd>不同的域内，可以使用相同的标识符</dd>
-      <dd>相同区域内绝对不能相同</dd>
-      <dd>可使用系统自动配置</dd>
-      <dd>也可手工配置 - <strong>建议</strong></dd>
-      <dd>取值范围同区域 Area id
-        <p>Router-id&nbsp; 0 → 0.0.0.0</p>
-        <p>Router-id&nbsp; 1 → 0.0.0.1</p>
-      </dd>
-    </dl>
-    <h2>基本过程 Procedure</h2>
-    <dl>
-      <dt>链路状态 Link State</dt>
-      <dd>OSPF 基于 <strong>链路状态</strong> 的路由协议</dd>
-      <dd>链路状态是指与路由器直连的网络或者链路的信息</dd>
-      <dd>描述自己连接的网络，以及它与邻居之间的链路状态及开销 Cost</dd>
-      <dd>是自己看到的局部拓扑</dd>
-      <dd>具体由网络管理人员制定</dd>
+      <dd>4. 路由器标识符 Router-ID</dd>
+      <ul>
+        <li>用于在一个 OSPF 域中唯一地标识一台路由器</li>
+        <li>不同的域内，可以使用相同的标识符</li>
+        <li>相同区域内绝对不能相同</li>
+        <li>可使用系统自动配置</li>
+        <li>也可手工配置 - <strong>建议</strong></li>
+        <li>取值范围同区域 Area id</li>
+      </ul>
+      <pre>Router-id&nbsp; 0.0.0.0</pre>
+      <pre>Router-id&nbsp; 0.0.0.1</pre>
+
+      <dd>5. 链路状态 Link State</dd>
+      <ul>
+        <li>OSPF 基于 <strong>链路状态</strong> 的路由协议</li>
+        <li>链路状态是指与路由器直连的网络或者链路的信息</li>
+        <li>描述自己连接的网络，以及它与邻居之间的链路状态及开销 Cost</li>
+        <li>是自己看到的局部拓扑</li>
+        <li>具体由网络管理人员制定</li>
+      </ul>
       <div class="tips">
         <p>交换的是链路信息；不是路由信息</p>
         <p>Type 1：Router-LSA（路由器 LSA）—— 我周围都有谁</p>
@@ -156,78 +137,35 @@
         <p>Type 5：External-LSA（外部 LSA）—— 外面的世界在哪</p>
       </div>
 
-      <dt>链路状态通告 LSA，Link State Advertisement</dt>
-      <dd>OSPF 的基本数据单元，也是核心数据结构</dd>
-      <dd>每个路由器需要生成 LSA 来描述直连的链路状态</dd>
-      <dd>并通过泛洪 Flooding 机制传播 LSA</dd>
-      <dd>确保所有域内路由器都能收到</dd>
+      <dd>6. 链路状态通告 LSA，Link State Advertisement</dd>
+      <ul>
+        <li>OSPF 的基本数据单元，也是核心数据结构</li>
+        <li>每个路由器需要生成 LSA 来描述直连的链路状态</li>
+        <li>并通过泛洪 Flooding 机制传播 LSA</li>
+        <li>确保所有域内路由器都能收到</li>
+      </ul>
 
-      <dt>链路状态数据库 LSD，Link State Database</dt>
-      <dd>每台设备都维护一个LSD</dd>
-      <dd>LSD 中每一条记录就是链路状态公告 LSA</dd>
-      <dd>每个 LSA 条目每隔30min刷新，以防止老化过期</dd>
-      <dd>每个路由器根据 LSD 创建一个带权有向图，算出到所有目标网络的最优路径、创建并维护自己的路由表</dd>
-      <dd>最后每个路由器都知道全网的网络特性</dd>
-      <!-- <figure>
-        <img src="./imgs/ospf0.png" alt="">
+      <dd>7.链路状态数据库 LSD，Link State Database</dd>
+      <ul>
+        <li>每台设备都维护一个LSD</li>
+        <li>LSD 中每一条记录就是链路状态公告 LSA</li>
+        <li>每个 LSA 条目每隔30min刷新，以防止老化过期</li>
+        <li>每个路由器根据 LSD 创建一个带权有向图，算出到所有目标网络的最优路径、创建并维护自己的路由表</li>
+        <li>最后每个路由器都知道全网的网络特性</li>
+      </ul>
+      <figure>
+        <img src="./imgs/ospf0.png" alt="ospf">
         <figcaption>OSPF报文格式</figcaption>
-      </figure> -->
-      <table style="max-width: 800px;">
-        <caption>分组类型 Type</caption>
-        <thead>
-          <tr>
-            <th>item</th>
-            <th>desc</th>
-          </tr>
-        </thead>
-        <tbody class="txt-left">
-          <tr>
-            <td>Hello</td>
-            <td>
-              <p>问候分组</p>
-              <p>周期发送</p>
-              <p>用来发现邻居</p>
-            </td>
-          </tr>
-          <tr>
-            <td>Database Description</td>
-            <td>
-              <p>数据库描述分组 DD</p>
-              <p>描述本地 LSDB 的摘要信息，用于两台设备进行数据库同步</p>
-            </td>
-          </tr>
-          <tr>
-            <td>Link State Request</td>
-            <td>
-              <p>链路状态请求分组 LSR</p>
-              <p>根据摘要信息，用于向对方请求所需的 LSA</p>
-              <p>设备只有在 OSPF 邻居双方成功交换 DD 报文后才会向对方发出 LSR 报文</p>
-            </td>
-          </tr>
-          <tr>
-            <td>Link State Update</td>
-            <td>
-              <p>链路状态更新分组 LSU</p>
-              <p>用于向对方发送其所需要的 LSA</p>
-              <p>一旦路由状态发送变化，则使用泛洪全网更新链路状态</p>
-              <p>OSPF 的核心</p>
-            </td>
-          </tr>
-          <tr>
-            <td>Link State Acknowledgement</td>
-            <td>
-              <p>链路状态确认分组</p>
-              <p>用来对收到的 LSA 进行确认；对链路状态更新分组的确认</p>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      </figure>
+    </dl>
+    <h2>基本过程 Procedure</h2>
+    <dl>
       <dt>第 1 步：发送问候分组 (Hello) </dt>
-      <dd>发现邻居并维护可达性 - 建立邻居关系</dd>
+      <dd>发现邻居并维护可达性 - 建立 <strong>邻居关系 Neighbor</strong></dd>
       <dd>所有邻居都可以和自己交换链路状态信息</dd>
-      <dd>通过多播 224.0.0.5 发送<strong>问候分组 Hello</strong></dd>
-      <dd>每10s交换一次</dd>
-      <dd>超过40s没有收到邻站的问候分组，则认为该路由不可达；修改链路状态数据库并重新计算路由</dd>
+      <dd>通过多播 224.0.0.5 周期发送<strong>问候分组 Hello</strong></dd>
+      <dd>每 <strong>10s</strong> 交换一次</dd>
+      <dd>超过 <strong>40s</strong> 没有收到邻站的问候分组，则认为该路由不可达；修改链路状态数据库并重新计算路由</dd>
       <table style="max-width: 500px;">
         <caption>IP数据报</caption>
         <tr>
@@ -238,25 +176,32 @@
           <td>OSPF分组载荷</td>
         </tr>
       </table>
-      <!-- <dd>建立邻接关系</dd>
-      <dd>在网络中选举DR - Designated Router和BDR - Backup Designated Router，网络内所有路由器只与DR和BDR建立邻接关系
-        <p>不筛选 N*(N-1)/2</p>
-        <p>筛选 (N-2)*2+1</p>
-      </dd>
-      <dd>筛选邻居
+      <dt>第 2 步 建立 <strong>邻接关系 Adjacency</strong></dt>
+      <dd>根据优先级和路由器ID在网络中选举DR - Designated Router和BDR - Backup Designated Router</dd>
+      <dd>网络内所有路由器只与DR和BDR建立邻接关系</dd>
+      <dd>DR故障时，BDR代替DR工作；并重新选举一个BDR</dd>
+      <dd>有效减少同步次数</dd>
+      <dd>不筛选 N*(N-1)/2</dd>
+      <dd>筛选 (N-2)*2+1</dd>
+      <dd>通过优先级确定；默认是1</dd>
+      <dd>如果优先级相同，则比较路由器ID，大的为DR</dd>
+      <dd>如果优先级为0，则不参加选举</dd>
+      <dd>DR的确定在邻里关系确定的时候完成</dd>
+      <dd>Hello中包含路由器的优先级和ID</dd>
+      <dd>不同的网络中，DR和BDR的选举方式不一样；广播型网络中会选举DR和BDR，PPP网络中不会选举DR和BDR</dd>
+      <div class="tips">
+        <p>邻居 vs 邻接</p>
         <p>只有建立邻接关系的邻居路由器才会交换链路状态信息</p>
         <p>不是跟所有邻居都建立邻接关系</p>
-      </dd>
-      <dd>广播型网络中会选举DR和BDR，PPP网络中不会选举DR和BDR</dd> -->
-      <dt>第 2 步：交换 DBD 分组（Database Description）</dt>
+      </div>
+      <dt>第 3 步：交换 DBD 分组（Database Description）</dt>
       <dd>邻接关系确定后，路由器之间以单播方式交互 <strong>数据库描述分组 DBD</strong>，给出自己所有的链路状态 <strong>摘要信息（LSA Header）</strong>
       </dd>
       <dd>用于比较两个路由器的 LSDB 是否一致，以及哪些需要更新</dd>
       <dd>参与计算的数据少，效率高</dd>
       <dd>不需要比较所有数据再判断是否缺失</dd>
       <div class="demo">打车；电话后四位</div>
-      <div class="demo">日常交流；不说全</div>
-      <dt>第 3 步：发送 LSR 分组（Link State Request）</dt>
+      <dt>第 4 步：发送 LSR 分组（Link State Request）</dt>
       <dd>在交换完 DBD 后，如果某一方发现自己的 LSDB 缺少某些 LSA 或对方有更新的版本，就发送 <strong>链路状态请求分组 LSR</strong></dd>
       <dt>第 4 步：发送 LSU 分组（Link State Update）</dt>
       <dd>收到LSR的路由器发送 <strong>链路状态更新分组 LSU</strong>，采用泛洪 Flooding 向所有邻接路由器发送</dd>
@@ -273,11 +218,14 @@
       <!-- <dd>收敛以后，区域内所有路由器具有相同的LSD - 查漏补缺</dd> -->
       <!-- <dd>体现全网的链路状态</dd> -->
       <!-- <dd>网络中有哪些路由器，各自编号是什么，每台路由器直连的网段是什么，开销是多少</dd> -->
-      <div class="tips">
-        <p>点餐</p>
-        <p>先给客人看菜单/链路状态信息摘要</p>
-        <p>再根据客人需要上菜/链路状态信息</p>
-      </div>
+      <figure>
+        <img src="./imgs/ospf7.png" alt="ospf">
+        <figcaption>OSPF</figcaption>
+      </figure>
+      <div class="demo">点餐</div>
+      <dd>先给客人看菜单/链路状态信息摘要</dd>
+      <dd>再根据客人需要上菜/链路状态信息</dd>
+
       <div class="demo">使用泛洪 Flooding 机制发送链路状态更新分组 LSU</div>
       <dd>路由器泛洪时会忽略上游路由器</dd>
       <dd>每次泛洪都使用多播地址224.0.0.5</dd>
@@ -300,7 +248,7 @@
       </figure>
       <div class="demo"> Area 1 内新增一条直连网段（如 192.168.10.0/24）</div>
       <figure>
-        <img src="./imgs/ospf6.png" alt="">
+        <img src="./imgs/ospf6.png" alt="ospf">
         <figcaption>Area 1 新增网络</figcaption>
       </figure>
       <dd>R1</dd>
@@ -319,31 +267,6 @@
       <dd>构建路由表：R3 解析这份 LSA 后，就知道了去往 192.168.10.0/24 的路径</dd>
       <dd>会根据自己的最短路径树（SPF）算法计算出，到达该网络的最佳路径是经过 R2</dd>
       <dd>跨区域通信通过 ABR 的 Type 3 LSA 实现。</dd>
-      <!-- <div class="txt-center">
-        <p class="bg">启动OSPF</p>
-        <p>↓</p>
-        <p class="bg">发送/接收Hello报文</p>
-        <p>↓</p>
-        <p class="bg">发现邻居 → 建立邻居关系 (2-Way)</p>
-        <p>↓</p>
-        <p class="bg">(在需要的网络上选举DR/BDR)</p>
-        <p>↓</p>
-        <p class="bg">开始邻接形成过程 (ExStart → Exchange → Loading)</p>
-        <p>↓</p>
-        <p class="bg">交换DBD、发送LSR、接收LSU</p>
-        <p>↓</p>
-        <p class="bg">LSDB同步完成 → 建立邻接关系 (Full)</p>
-        <p>↓</p>
-        <p class="bg">(拓扑变化或周期性触发)</p>
-        <p>↓</p>
-        <p class="bg">生成/更新LSA → 通过LSU泛洪LSA → 全网LSDB同步</p>
-        <p>↓</p>
-        <p class="bg">触发SPF计算</p>
-        <p>↓</p>
-        <p class="bg">重新计算最短路径树</p>
-        <p>↓</p>
-        <p class="bg">更新路由表</p>
-      </div> -->
     </dl>
     <h2>Summary & Homework</h2>
     <dl>
@@ -442,6 +365,9 @@
           </tr>
         </tbody>
       </table>
+      <dt>Homework</dt>
+      <div class="demo">判断题：OSPF一旦通过Hello发现邻居，就互相交互DD。（）</div>
+      <!-- <p>×</p> -->
       <dt>Reading</dt>
       <ol>
         <li><a class="link" href="https://www.rfc-editor.org/rfc/rfc2328">RFC 2328 </a></li>
