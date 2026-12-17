@@ -40,16 +40,16 @@
         <p>最短路径：采用最短路径优先算法SPF - Dijkstra 提出</p>
       </dd>
       <dd>内部网关协议 IGP，用于在单一自治系统 AS 内路由选择</dd>
-      <dd>不使用 TCP 或 UDP，而是直接封装在 IP 报文内，使用 IP 协议号 89</dd>
       <dd>支持VLSM：支持可变长子网划分和无分类编址 CIDR</dd>
       <dd>支持认证：提供简单密码认证和 MD5 认证</dd>
       <dd>支持多路径负载均衡：最多支持等价多路径负载均衡</dd>
       <dd>适用大型网络</dd>
-      <figure>
-        <img src="./imgs/ospf5.png" alt="ospf">
-        <figcaption>IP数据报</figcaption>
-      </figure>
+
       <dt>核心概念 Concepts</dt>
+      <figure>
+        <img src="./imgs/area.png" alt="ospf">
+        <figcaption>区域自治系统及路由器</figcaption>
+      </figure>
       <dd>1. 分区 Area</dd>
       <ul>
         <li>OSPF 将网络划分为不同区域 Area</li>
@@ -75,39 +75,29 @@
         <li>完全末节区域 Totally Stubby Area：Cisco专有特性，只保留默认路由</li>
         <li>次末节区域 NSSA：允许引入外部路由但不传播到其他区域</li>
       </ul>
-      <figure>
-        <img
-          src="https://www.firewall.cx/images/stories/ospf-operation-basic-advanced-concepts-ospf-areas-roles-theory-overview1.png"
-          alt="ospf">
-        <figcaption>区域自治系统</figcaption>
-      </figure>
-
       <dd>3. 路由器类型 Classification</dd>
       <dd>路由器可以具备多种身份</dd>
       <ul>
-        <li>自治系统边界路由器 ASBR，Autonomous System Border Router
+        <li>自治系统边界路由器 <strong>ASBR，Autonomous System Border Router</strong>
           <p>连接OSPF域和其他自治系统的路由器，如RIP</p>
           <p>负责把外部路由（比如 RIP 学到的路由）引入（Redistribute）到 OSPF 网络中</p>
         </li>
-        <li>骨干路由器 Backbone Router
-          <p>至少有一个接口连接到骨干区域 Area 0的路由器</p>
-        </li>
-        <li>区域边界路由器 ABR，Area Border Router
+        <li>区域边界路由器 <strong>ABR，Area Border Router</strong>
           <p>连接连接不同 OSPF 区域</p>
           <p>维护多个区域的 LSDB</p>
           <p>在区域间传递路由信息（通过Type 3 LSA）- 路由注入</p>
           <p>不允许在不同区域之间直接交换Type 1/2 LSA</p>
         </li>
-        <li>内部路由器 Internal Router
+        <li>骨干路由器 <strong>BR，Backbone Router</strong>
+          <p>至少有一个接口连接到骨干区域 Area 0的路由器</p>
+        </li>
+        <li>内部路由器 <strong>IR，Internal Router</strong>
           <p>位于一个区域内部</p>
           <p>所有接口都在同一区域内的路由器</p>
           <p>只维护这一个区域的链路状态数据库（LSDB），只了解本区域的拓扑</p>
         </li>
       </ul>
-      <figure>
-        <img src="./imgs/area.png" alt="ospf">
-        <figcaption>路由器类型</figcaption>
-      </figure>
+
       <dd>4. 路由器标识符 Router-ID</dd>
       <ul>
         <li>用于在一个 OSPF 域中唯一地标识一台路由器</li>
@@ -153,27 +143,76 @@
         <li>每个路由器根据 LSD 创建一个带权有向图，算出到所有目标网络的最优路径、创建并维护自己的路由表</li>
         <li>最后每个路由器都知道全网的网络特性</li>
       </ul>
+      <dt>OSPF 报文</dt>
+      <dd>OSPF直接封装在IP报文中</dd>
+      <dd>协议号 89</dd>
+      <dd>Version：2；OSPFv2</dd>
+      <dd>Type：报文类型</dd>
+      <dd>Router ID：生成此报文的路由器</dd>
+      <dd>Area ID：需要被通告到区域</dd>
       <figure>
         <img src="./imgs/ospf0.png" alt="ospf">
         <figcaption>OSPF报文格式</figcaption>
       </figure>
+      <figure>
+        <img src="./imgs/ospf5.png" alt="ospf">
+        <figcaption>IP数据报</figcaption>
+      </figure>
     </dl>
     <h2>基本过程 Procedure</h2>
     <dl>
+      <table style="max-width: 600px;">
+        <caption>OSPF 5 种报文种类</caption>
+        <thead>
+          <tr>
+            <th>type</th>
+            <th>item</th>
+            <th>desc</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Hello</td>
+            <td>发现邻居、建立和维护邻居关系、选举 DR/BDR</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Database Description</td>
+            <td>数据库描述报文</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Link State Request</td>
+            <td>链路状态请求报文</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Link State Update</td>
+            <td>链路状态更新报文</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Link State Acknowledgment</td>
+            <td>链路状态确认报文</td>
+          </tr>
+        </tbody>
+      </table>
       <dt>第 1 步：发送问候分组 (Hello) </dt>
       <dd>发现邻居并维护可达性 - 建立 <strong>邻居关系 Neighbor</strong></dd>
-      <dd>所有邻居都可以和自己交换链路状态信息</dd>
+      <dd>所有邻居 Neighbor 都可以互相收发 Hello，维持邻居关系</dd>
+      <dd>只有建立邻接关系（Adjacency / Full）的邻居才会交换完整的链路状态信息</dd>
       <dd>通过多播 224.0.0.5 周期发送<strong>问候分组 Hello</strong></dd>
       <dd>每 <strong>10s</strong> 交换一次</dd>
       <dd>超过 <strong>40s</strong> 没有收到邻站的问候分组，则认为该路由不可达；修改链路状态数据库并重新计算路由</dd>
-      <table style="max-width: 500px;">
+      <table style="max-width: 600px;">
         <caption>IP数据报</caption>
         <tr>
-          <td>源IP</td>
-          <td>目的IP：224.0.0.5</td>
-          <td>协议号：89</td>
-          <td>OSPF首部</td>
-          <td>OSPF分组载荷</td>
+          <td>SRC IP</td>
+          <td>DES IP：224.0.0.5</td>
+          <td>Protocol：89</td>
+          <td>OSPF header</td>
+          <td>OSPF payload</td>
         </tr>
       </table>
       <dt>第 2 步 建立 <strong>邻接关系 Adjacency</strong></dt>
@@ -368,6 +407,8 @@
       <dt>Homework</dt>
       <div class="demo">判断题：OSPF一旦通过Hello发现邻居，就互相交互DD。（）</div>
       <!-- <p>×</p> -->
+      <div class="demo">判断题：有邻居关系的路由器不一定有邻接关系；有邻接关系的路由器一定是邻居关系。（）</div>
+      <!-- <p>√</p> -->
       <dt>Reading</dt>
       <ol>
         <li><a class="link" href="https://www.rfc-editor.org/rfc/rfc2328">RFC 2328 </a></li>
