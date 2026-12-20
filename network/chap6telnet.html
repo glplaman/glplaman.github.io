@@ -38,11 +38,11 @@
       <dd>所有命令都是明文 clear text 发送，不要在公共网络上使用</dd>
       <dd>默认情况下，Telnet 是关闭的</dd>
       <dd>出于安全考虑，需要使用用户名和密码来登录远程主机</dd>
-      <dd>已基本被 SSH（Secure Shell） 取代
+      <dd>已基本被 <strong>SSH（Secure Shell）</strong> 取代
         <p>几乎所有现代系统默认自带</p>
         <p>凡是能用 SSH 的地方，绝不该用 Telnet</p>
       </dd>
-      <dd>大多数现代 Linux 发行版默认不安装 Telnet 服务，因其不安全</dd>
+      <dd>大多数现代 Linux 发行版默认不安装 Telnet 服务</dd>
       <pre>
 C:\Users\huawei>telnet /?
 'telnet' 不是内部或外部命令，也不是可运行的程序
@@ -151,83 +151,6 @@ C:\Users\huawei>telnet /?
       <pre>telnet freechess.org 5000</pre>
       <div class="demo"> 天气预报终端</div>
       <pre>telnet rainmaker.wunderground.com 3000</pre>
-    </dl>
-    <h2>实操 Drill</h2>
-    <dl>
-      <dt>实操目的</dt>
-      <dd>PC远程登陆交换机</dd>
-      <dt>设备需求</dt>
-      <dd>一台PC</dd>
-      <dd>一台交换机</dd>
-      <dt>基本思路</dt>
-      <dd>先近距离配置交换机；再远距离操作交换机</dd>
-      <dt>操作步骤</dt>
-      <ol>
-        <li>搭建拓扑</li>
-        <figure>
-          <img src="../imgs/network/app/t2.jpg" alt="">
-        </figure>
-        <li>给PC配置IP地址：192.168.1.1，使用默认地址掩码</li>
-        <li>PC利用终端操作/配置交换机；相应密码请牢记！！！</li>
-        <li>修改主机名[非必须]，设置特权密码</li>
-        <pre>
-Switch>en
-Switch#conf ter
-Switch(config)#hostname cnplaman
-cnplaman(config)#enable password en123
-cnplaman(config)#end</pre>
-        <li>为默认VLAN1指定管理IP地址并开启端口[应和PC在用一网段]</li>
-        <pre>
-cnplaman(config)#interface vlan 1
-cnplaman(config-if)#ip address 192.168.1.2 255.255.255.0
-cnplaman(config-if)#no shutdown</pre>
-        <li>配置line口，启用密码登陆;0 4表示允许5个用户远程登陆</li>
-        <pre>
-cnplaman(config)#line vty 0 4
-cnplaman(config-line)#password line123
-cnplaman(config-line)#login 
-cnplaman(config-line)#end</pre>
-        <li>查看当前配置信息</li>
-        <pre>
-cnplaman#show running-config 
-Building configuration...
-
-Current configuration : 1137 bytes
-!
-version 15.0
-!
-hostname cnplaman
-!
-enable password en123
-...
-...
-interface Vlan1
-ip address 192.168.1.2 255.255.255.0
-!
-line con 0
-!
-line vty 0 4
-password line123
-login
-line vty 5 15
-login
-...</pre>
-        <li>PC使用CMD远程登陆交换机；第一次输入line登陆密码；第二次输入特权模式密码；密码输入均不显示</li>
-        <pre>
-
-C:\>telnet 192.168.1.2
-Trying 192.168.1.2 ...Open
-
-
-User Access Verification
-
-Password: 
-cnplaman>en
-Password: 
-cnplaman#</pre>
-      </ol>
-      <dt>扩展 Extend</dt>
-      <dd>增加诺干主机，尝试同时远程登陆交换机。分析并验证结果</dd>
     </dl>
     <h2>Homework</h2>
     <dl>

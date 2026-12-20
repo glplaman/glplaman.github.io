@@ -22,60 +22,130 @@
       <dt>实验类型</dt>
       <dd>验证型</dd>
       <dt>前置知识</dt>
-      <dd>要成功地建立 Telnet 连接，除了要求掌握远程计算机上的账号和密码外，还需要远程计算机开启“Telnet服务”，并去除 NTLM 验证</dd>
-      <dd>也可以使用专门的 Telnet 工具来进行连接，比如STERM，CTERM等工具（win11程序和应用可选功能更多window功能）</dd>
-      <dd>先配置网络基础，再使用 Telnet 功能</dd>
+      <table>
+        <caption>常用命令</caption>
+        <thead>
+          <tr>
+            <th>type</th>
+            <th>decr</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>authentication-mode</td>
+            <td>vty 认证模式
+              <br>aaa
+              <br>password
+            </td>
+          </tr>
+          <tr>
+            <td>protocol inbound</td>
+            <td>vty 协议模式
+              <br>all
+              <br>ssh
+              <br>telnet
+            </td>
+          </tr>
+          <tr>
+            <td>local-user hw service-type</td>
+            <td>aaa 用户的服务类型</td>
+          </tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>用户等级</caption>
+        <thead>
+          <tr>
+            <th>type</th>
+            <th>decr</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0</td>
+            <td>访问</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>监控</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>配置</td>
+          </tr>
+          <tr>
+            <td>3-15</td>
+            <td>管理</td>
+          </tr>
+        </tbody>
+      </table>
       <dt>实验思路</dt>
-      <dd>先使用主机 PC0 通过 Console 口配置交换机；配置完毕，这条链路就可以拆除了</dd>
-      <dd>再使用主机 Laptop0 远超登陆交换机进行运维</dd>
-      <dd>简便起见，也可以只使用一个主机完成实验</dd>
+      <dd>使用AAA认证方式，使得路由器远程登陆交换机</dd>
+      <dd>默认情况下，主机无法启用 Telnet 服务；可以使用云桥接；简便起见，使用路由器代替主机</dd>
+      <dd>2层交换机无法配置IP，必须使用 VLAN 作为管理端口</dd>
       <dt>实验步骤</dt>
+      <dd>更多实验，请访问 <a href="drill_telnet_pt.html" class="link">Telnet PT</a></dd>
       <ol>
-        <li>搭建拓扑
-          <p>1台 PC</p>
-          <p>1台 Laptop</p>
-          <p>1台 2960 交换机</p>
-        </li>
+        <li>创建网络拓扑</li>
         <figure>
-          <img src="./imgs/s3.png" alt="网络拓扑">
+          <img src="./imgs/telnet1.png" alt="">
           <figcaption>网络拓扑</figcaption>
         </figure>
-        <li>PC0 通过 Console 口连接交换机</li>
-        <li>安全起见，要设置特权密码；交换机的第一道安全防线</li>
-        <pre>Switch(config)#enable password 2026</pre>
-        <li>配置 telnet 远程登陆信息，允许用户通过虚拟终端线路远程接入
-          <p>vty：Virtual Teletype Terminal，表示虚拟电信终端</p>
-          <p>vty 0 4：表示允许5个线路/用户远程登陆该设备；默认至少4个；最多15个</p>
-        </li>
+        <li>交换机配置</li>
         <pre>
-Switch(config)#line vty 0 4
-Switch(config-line)#password tel2026
-Switch(config-line)#login</pre>
-        <li>网络管理并保存
-          <p>通常配置 vlan1 为管理地址</p>
-          <p>交换机 Switch0 和远超主机 Laptop0 的 IP 地址必须是同一网段</p>
-        </li>
-        <pre>
-Switch(config)#int vlan 1
-Switch(config-if)#ip add 192.168.1.254 255.255.255.0
-Switch(config-if)#no shutdown
-Switch(config-if)#end
-Switch#write</pre>
-        <li>查看交换机配置</li>
-        <pre>Switch#show running-config</pre>
-        <li>配置 Laptop0
-          <p>192.168.1.1</p>
-          <p>255.255.255.0</p>
-        </li>
-        <li>在命令行 Command Prompt 远程登陆交换机，输入密码</li>
-        <pre>
-C:\>telnet 192.168.1.254
-Trying 192.168.1.254 ...Open
+# 基本配置
+&lt;Huawei&gt;system-view 
+[Huawei]undo info-center en
+[Huawei]sysname LSW1
 
-User Access Verification
+# 配置管理 VLAN
+[LSW1] interface Vlanif 1
+[LSW1-Vlanif1] ip address 192.168.1.254 255.255.255.0
+[LSW1-Vlanif1] q
 
-Password: 
-Switch></pre>
+# 配置 vty 用户
+# 0 4 表示允许5个用户远程登陆
+# 默认至少4个；最多15个
+# vty：Virtual Teletype Terminal，表示虚拟电信终端
+[LSW1]user-interface vty 0 4
+[LSW1-ui-vty0-4]authentication-mode aaa
+[LSW1-ui-vty0-4]protocol inbound telnet
+[LSW1-ui-vty0-4]q
+
+# 采用AAA认证
+# 指定用户名、密码和级别
+[LSW1]aaa 
+[LSW1-aaa]local-user hw password cipher hw
+[LSW1-aaa]local-user hw privilege level 3
+[LSW1-aaa]local-user hw service-type telnet
+[LSW1-aaa]q
+
+# 如果采用密码方式
+[LSW1-ui-vty0-4]authentication-mode password
+[LSW1-ui-vty0-4]set authentication password cipher hw@123
+
+# 开启服务；部分老旧设备默认开启
+[LSW1]telnet server enable
+[LSW1]q
+&lt;LSW1&gt;save</pre>
+        <li>路由器配置</li>
+        <pre>
+# 基本配置
+&lt;Huawei&gt;system-view 
+[Huawei]undo inf en
+[Huawei]sysname AR1
+
+# 端口配置
+[AR1]interface g0/0/0
+[AR1-GigabitEthernet0/0/0]ip address 192.168.1.1 24
+[AR1-GigabitEthernet0/0/0]q
+[AR1]q
+&lt;AR1&gt;save</pre>
+        <li>路由器远程登陆交换机
+          <p>如果是AAA认证，需要输入用户名和密码</p>
+          <p>如果是密码认证，需要输入密码</p>
+        </li>
+        <pre>&lt;AR1&gt;telnet 192.168.1.254</pre>
       </ol>
       <dt>拓展与思考</dt>
     </dl>
