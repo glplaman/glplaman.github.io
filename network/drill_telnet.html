@@ -83,6 +83,10 @@
       <dd>使用AAA认证方式，使得路由器远程登陆交换机</dd>
       <dd>默认情况下，主机无法启用 Telnet 服务；可以使用云桥接；简便起见，使用路由器代替主机</dd>
       <dd>2层交换机无法配置IP，必须使用 VLAN 作为管理端口</dd>
+      <dt>常见问题</dt>
+      <dd>参数错误</dd>
+      <dd>端口未开启 shutdown</dd>
+      <dd>配置未保存</dd>
       <dt>实验步骤</dt>
       <dd>更多实验，请访问 <a href="drill_telnet_pt.html" class="link">Telnet PT</a></dd>
       <ol>
@@ -101,6 +105,7 @@
 # 配置管理 VLAN
 [LSW1] interface Vlanif 1
 [LSW1-Vlanif1] ip address 192.168.1.254 255.255.255.0
+[LSW1-Vlanif1] undo shutdown
 [LSW1-Vlanif1] q
 
 # 配置 vty 用户
@@ -115,14 +120,10 @@
 # 采用AAA认证
 # 指定用户名、密码和级别
 [LSW1]aaa 
-[LSW1-aaa]local-user hw password cipher hw
+[LSW1-aaa]local-user hw password cipher hw@2026
 [LSW1-aaa]local-user hw privilege level 3
 [LSW1-aaa]local-user hw service-type telnet
 [LSW1-aaa]q
-
-# 如果采用密码方式
-[LSW1-ui-vty0-4]authentication-mode password
-[LSW1-ui-vty0-4]set authentication password cipher hw@123
 
 # 开启服务；部分老旧设备默认开启
 [LSW1]telnet server enable
@@ -141,13 +142,17 @@
 [AR1-GigabitEthernet0/0/0]q
 [AR1]q
 &lt;AR1&gt;save</pre>
-        <li>路由器远程登陆交换机
+        <li>路由器远程登陆交换机（用户视图）
           <p>如果是AAA认证，需要输入用户名和密码</p>
           <p>如果是密码认证，需要输入密码</p>
         </li>
         <pre>&lt;AR1&gt;telnet 192.168.1.254</pre>
       </ol>
       <dt>拓展与思考</dt>
+      <dd>采用密码方式远程登陆交换机</dd>
+      <pre>
+[LSW1-ui-vty0-4]authentication-mode password
+[LSW1-ui-vty0-4]set authentication password cipher hw@2026</pre>
     </dl>
     <div id="footer"></div>
   </div>
