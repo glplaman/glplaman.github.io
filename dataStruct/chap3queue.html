@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=No">
+  <title>队列 Queue</title>
+  <link rel="stylesheet" href="/css/reset.css">
+  <base target="_blank">
+</head>
+
+<body class="w">
+  <header>
+    <h1>Queue</h1>
+    <span>2022-09-22</span>
+  </header>
+  <dl>
+    <dt>概述 Overview</dt>
+    <dd>只能在线性表的一端|队尾|rear插入数据，而在另外一端|队头|front删除数据</dd>
+    <dd>删除数据的一端，称队头front</dd>
+    <dd>插入数据的一端，称队尾rear</dd>
+    <dd>数据遵循先进先出的原则：FIFO-First In First Out</dd>
+    <dd>基本操作：出队dequeue、入队enqueue</dd>
+    <dd>日常应用：排队打饭、购票、打印、核酸检测、银行办理业务等等</dd>
+    <dd>和栈的出栈顺序多样性相比，队列的出队顺序只有一种</dd>
+  </dl>
+  <h2>顺序队列</h2>
+  <dl>
+    <dd>使用连续的空间[如数组]存储元素</dd>
+    <dd>队头front始终指向队首第一个元素；队尾rear始终指向队尾元素的下一个位置</dd>
+    <dd>入队时，rear+1，front不动；出队时，front+1，rear不动</dd>
+    <dd>存储的数据比实际存储空间大小要少一个</dd>
+    <dt>数据结构</dt>
+    <pre>
+typedef struct
+{
+    int data[20];
+    int rear;
+    int front;
+} Queue;</pre>
+    <dt>顺序队列参考代码</dt>
+    <pre>
+    #include &lt;stdio.h&gt;
+    #include &lt;stdlib.h&gt;
+    
+    #define maxSize 10
+    #define TRUE 1
+    #define FALSE 0
+    
+    typedef struct
+    {
+        int data[maxSize];
+        int rear;
+        int front;
+    } Queue;
+    
+    //地址的地址
+    void initBak(Queue **q)
+    {
+        *q = (Queue *)malloc(sizeof(Queue));
+        (*q)->front = 0;
+        (*q)->rear = 0;
+        printf("init inside\t%p\n", *q);
+    }
+    
+    //返回申请的地址
+    Queue *init()
+    {
+        Queue *q = (Queue *)malloc(sizeof(Queue));
+        q->front = 0;
+        q->rear = 0;
+        printf("inside size of Queue\t%p\n", q);
+        printf("inside size of Queue\t%ld\n", sizeof(*q));
+        return q;
+    }
+    
+    int isEmpty(Queue *q)
+    {
+        return q->rear == q->front;
+    }
+    
+    //先加再入
+    int enQueue(Queue *q, int data)
+    {
+        if ((q->rear + 1) % maxSize == q->front)
+        {
+            printf("Queue full\n");
+            return FALSE;
+        }
+        //先赋值再移动
+        q->data[q->rear] = data;
+        q->rear = (q->rear + 1) % maxSize;
+        printf("data %d enQueue OK\n",data);
+        return TRUE;
+    }
+    
+    
+    void deQueue(Queue *q,int *res)
+    {
+        if (q->rear == q->front)
+        {
+            printf("Queue empty\n");
+            return;
+        }
+        //先获取再移动
+        *res=q->data[q->front];
+        q->front = (q->front + 1) % maxSize;
+        printf("%d deQueue OK\n",*res);
+        return;
+    }
+    
+    int length(Queue *q){
+        return (q->rear-q->front) % maxSize;
+    }
+    
+    //homework start--------------------------------------------------
+    void display(Queue *q){
+        int len=length(q);
+        int ind=q->front;
+        printf("Queue->");
+        while(ind!=q->rear)
+        {
+            printf("%d->",q->data[ind]);
+            ind++;
+        }
+        printf("NULL\n");
+    }
+    //homework end----------------------------------------------------
+    
+    void destroy(Queue *q)
+    {
+        free(q);
+    }
+    
+    void baoshu(Queue *sq, int n)
+    {
+    
+        int i, count = 1, e;
+        //init(sq);
+        for (i = 1; i &lt;= n; i++)
+            enQueue(sq, i);
+    
+        printf("排列后队列:");
+        while (!isEmpty(sq))
+        {
+            deQueue(sq, &e);
+            if (count % 2 == 1)
+                printf("%d ", e);
+            else
+                enQueue(sq, e);
+            count++;
+        }
+        printf("\n");
+    }
+    
+    int main(void)
+    {
+        int i,res,len;
+        Queue *q;
+        printf("oustside\t%p\n", q);
+        printf("outside size of Queue\t%ld\n", sizeof(*q));
+        q=init();
+        printf("outside init done\t%p\n", q);
+        printf("outside size of Queue\t%ld\n", sizeof(*q));
+        display(q);
+        enQueue(q,10);
+        enQueue(q,20);
+        enQueue(q,30);
+        printf("length of Queue %d\n",length(q));
+        enQueue(q,40);
+        enQueue(q,50);
+        printf("length of Queue %d\n",length(q));
+        enQueue(q,60);
+        enQueue(q,70);
+        enQueue(q,80);
+        enQueue(q,90);
+        printf("\n");
+        display(q);
+        deQueue(q,&res);
+        printf("length of Queue %d\n",length(q));
+        deQueue(q,&res);
+        deQueue(q,&res);
+        display(q);
+        printf("length of Queue %d\n",length(q));
+        deQueue(q,&res);
+        deQueue(q,&res);
+        deQueue(q,&res);
+        display(q);
+        deQueue(q,&res);
+        deQueue(q,&res);
+        deQueue(q,&res);
+        deQueue(q,&res);
+        display(q);
+        free(q);
+        printf("free\t\t%p\n", q);
+        baoshu(q,5);
+        return 0;
+    }</pre>
+  </dl>
+  <h2>循环队列</h2>
+  <dl></dl>
+  <h2>链式队列</h2>
+  <dl>
+    <dt>数据结构</dt>
+    <pre>
+typedef struct Node
+{
+    int data;
+    struct Node *next;
+} Node;
+
+typedef struct
+{
+    Node *front;
+    Node *rear;
+    int len;
+} Queue;</pre>
+    <dt>链式队列参考代码</dt>
+    <pre>
+    #include &lt;stdio.h&gt;
+    #include &lt;stdlib.h&gt;
+
+    #define TRUE 1
+    #define FALSE 0
+    
+    typedef struct Node
+    {
+        int data;
+        struct Node *next;
+    } Node;
+    
+    typedef struct
+    {
+        Node *front;
+        Node *rear;
+        int len;
+    } Queue;
+    
+    //地址的地址
+    void initBak(Queue **q)
+    {
+        *q = (Queue *)malloc(sizeof(Queue));
+        (*q)->front = NULL;
+        (*q)->rear = NULL;
+        (*q)->len = 0;
+    }
+    
+    //返回申请的地址
+    Queue *init()
+    {
+        Queue *q = (Queue *)malloc(sizeof(Queue));
+        q->front = NULL;
+        q->rear = NULL;
+        q->len = 0;
+        return q;
+    }
+    
+    //没有队满的限制
+    void enqueue(Queue *q, int el)
+    {
+        Node *node = (Node *)malloc(sizeof(Node));
+        node->data = el;
+        node->next = NULL;
+        // 判断是否为空
+        if (!q->len)
+        {
+            q->front = node;
+            q->rear = node;
+        }
+        else
+        {
+            q->rear->next = node;
+            q->rear = node;
+        }
+        q->len++;
+        printf("enqueue OK\n");
+    }
+    
+    //要判断队是否为空；且删除节点时，不要忘记回收节点；
+    int dequeue(Queue *q)
+    {
+        if (!q->len)
+        {
+            printf("Queue empty\n");
+            return FALSE;
+        }
+        Node *node=q->front;
+        int res = q->front->data;
+        q->front = q->front->next;
+        free(node);
+        q->len--;
+        printf("dequeue OK\n");
+        return res;
+    }
+    
+    void Top(Queue *q,int *res){
+        if(!q->len){
+            return;
+        }
+        *res=q->front->data;
+    }
+    
+    void destroy(Queue **q)
+    {
+        free(*q);
+    }
+    
+    int isEmpty(Queue *q)
+    {
+        //OK
+        //return q->len==0;
+        return q->len?0:1;
+    }
+    
+    int len(Queue *q){
+        return q->len;
+    }
+    
+    //如果根据表长len来遍历呢
+    void display(Queue *q){
+        Node *p=q->front;
+        printf("Queue->");
+        while(p){
+            printf("%d->",p->data);
+            p=p->next;
+        }
+        printf("NULL\n");
+    }
+    
+    int main(void)
+    {
+        Queue *q=init();
+        display(q);
+        int len = 8, res, i;
+        for (i = 1; i &lt;= len; i++)
+        {
+            enqueue(q, i);
+        }
+        display(q);
+        dequeue(q);
+        display(q);
+        dequeue(q);
+        dequeue(q);
+        display(q);
+        dequeue(q);
+        dequeue(q);
+        dequeue(q);
+        dequeue(q);
+        display(q);
+        dequeue(q);
+        display(q);
+        dequeue(q);
+        display(q);
+        return 0;
+    }</pre>
+    <dd>更多内容，请访问 <a class="link" target="_blank" href="https://www.yuque.com/cnplaman/gk8kfd/dz4c0x#BUWti">队列</a></dd>
+  </dl>
+  <h2>应用 Application</h2>
+  <dl>
+    <dt>1. 递归</dt>
+    <pre style="height:auto;">
+    // n的阶乘
+    function fac(n) {
+      if (n == 0) {
+        return 1
+      } else {
+        return n * fac(n - 1)
+      }
+    }
+
+    // a和b的最大公约数
+    function gcd(a, b) {
+      if (b == 0) {
+        return a;
+      } else {
+        return gcd(b, a % b)
+      }
+    }
+
+    // n阶台阶的走法：可以一次走1阶；也可以一次走2阶，共多少种走法？
+    function steps(n) {
+      switch (n) {
+        case 1: return 1;
+        case 2: return 2;
+        default: return steps(n - 1) + steps(n - 2)
+      }
+    }</pre>
+    <dt>2. 进制转换</dt>
+    <dd>10进制转换为2进制：10进制除以2，将余数进栈；最后再依次出栈；</dd>
+    <div class="txt-center">
+      <img src="./chap3/s5.png" alt="">
+    </div>
+    <pre>
+void dec2bin(Stack *s, int num)
+{
+    int rem;
+    while (num > 0)
+    {
+        rem = num % 2;
+        push(s, rem);
+        num = (int)num / 2;
+    }
+    show(s);
+}</pre>
+    <dt>3. 回文</dt>
+    <dd>对称串；从左到右和从右到左的次序是一样的；</dd>
+    <div class="txt-center">
+      <img src="./chap3/s6.png" alt="">
+    </div>
+    <pre>
+void symStr(Stack *s, char *str)
+{
+    while (*str != '\0')
+    {
+        push(s, *str);
+        str++;
+    }
+    traversal(s);
+}</pre>
+    <dt>4. 中缀表达式和后缀表达式</dt>
+    <dd class="txt-center"><img src="./chap3/幻灯片31.JPG" alt=""></dd>
+    <dd class="txt-center"><img src="./chap3/幻灯片32.JPG" alt=""></dd>
+    <dd class="txt-center"><img src="./chap3/幻灯片33.JPG" alt=""></dd>
+    <dd class="txt-center"><img src="./chap3/幻灯片34.JPG" alt=""></dd>
+    <dd class="txt-center"><img src="./chap3/幻灯片35.JPG" alt=""></dd>
+    <dd class="txt-center"><img src="./chap3/幻灯片36.JPG" alt=""></dd>
+    <dd class="txt-center"><img src="./chap3/幻灯片37.JPG" alt=""></dd>
+    <dt>5. 击鼓传花</dt>
+  </dl>
+  <div id="footer"></div>
+  <script src="/utils/custom/footer.js"></script>
+</body>
+
+</html>

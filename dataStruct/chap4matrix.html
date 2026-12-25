@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>矩阵 Matrix</title>
+  <link rel="stylesheet" href="/css/reset.css">
+  <base target="_blank">
+</head>
+
+<body>
+  <div class="w">
+    <header>
+      <h1>Matrix</h1>
+      <span>2022-10-16</span>
+    </header>
+    <dl>
+      <dd>二维数组特别适合描述矩阵</dd>
+      <dd>实际应用中，矩阵的规模很大；为了加快运算速度，必须压缩
+        <p>值重复的元素，只分配一个元素的存储空间</p>
+        <p>值为0的元素，不分配存储空间</p>
+      </dd>
+      <dd>可无损解压：没有分配存储空间的元素可以恢复</dd>
+      <dt>对称矩阵 Symmetric Matrix</dt>
+      <dd>满足以下条件的n阶矩阵</dd>
+      <dd class="txt-center">aij=aji (0≤I, j≤n)</dd>
+      <dd>存储时只需要存储上三角或下三角数据，包括对角线元素</dd>
+      <dd>需要的存储空间为：n(n+1)/2</dd>
+      <figure>
+        <table class="matrix">
+          <tr>
+            <td class="bold">a00</td>
+            <td class="warn">a01</td>
+            <td class="warn">a02</td>
+            <td class="warn">a03</td>
+          </tr>
+          <tr>
+            <td>a10</td>
+            <td class="bold">a11</td>
+            <td class="warn">a12</td>
+            <td class="warn">a13</td>
+          </tr>
+          <tr>
+            <td>a20</td>
+            <td>a21</td>
+            <td class="bold">a22</td>
+            <td class="warn">a23</td>
+          </tr>
+          <tr>
+            <td>a30</td>
+            <td>a31</td>
+            <td>a33</td>
+            <td class="bold">a33</td>
+          </tr>
+        </table>
+        <figcaption>对称矩阵</figcaption>
+      </figure>
+      <dd>1. 上三角存储</dd>
+      <div>
+        <span>a00</span>
+        <span>a01</span>
+        <span>a02</span>
+        <span>a03</span>
+        <span>a11</span>
+        <span>a12</span>
+        <span>a13</span>
+        <span>a22</span>
+        <span>a23</span>
+        <span>a33</span>
+      </div>
+      <dd>2. 下三角存储</dd>
+      <div>
+        <span>a00</span>
+        <span>a10</span>
+        <span>a11</span>
+        <span>a20</span>
+        <span>a21</span>
+        <span>a22</span>
+        <span>a30</span>
+        <span>a31</span>
+        <span>a32</span>
+        <span>a33</span>
+      </div>
+      <dt>三角矩阵 Triangular Matrix</dt>
+      <dd>存储空间为：n(n+1)/2</dd>
+      <dd>除了存储上三角区域/下三角区域的元素外，还要增加一个存储空间，存放常数C</dd>
+      <dd>1. 上三角矩阵</dd>
+      <dd class="txt-center">aij=C，(0≤j<span class="warn">&lt;</span>i≤n，C为常数)</dd>
+      <figure>
+        <table class="matrix">
+          <tr>
+            <td>a00</td>
+            <td>a01</td>
+            <td>a02</td>
+            <td>a03</td>
+          </tr>
+          <tr>
+            <td class="warn">C</td>
+            <td>a11</td>
+            <td>a12</td>
+            <td>a13</td>
+          </tr>
+          <tr>
+            <td class="warn">C</td>
+            <td class="warn">C</td>
+            <td>a22</td>
+            <td>a23</td>
+          </tr>
+          <tr>
+            <td class="warn">C</td>
+            <td class="warn">C</td>
+            <td class="warn">C</td>
+            <td>a33</td>
+          </tr>
+        </table>
+        <figcaption>上三角矩阵</figcaption>
+      </figure>
+      <dd>存储</dd>
+      <dd>
+        <span>a00</span>
+        <span>a01</span>
+        <span>a02</span>
+        <span>a03</span>
+        <span>a11</span>
+        <span>a12</span>
+        <span>a13</span>
+        <span>a22</span>
+        <span>a23</span>
+        <span>a33</span>
+        <td class="warn">C</td>
+      </dd>
+      <dd>2. 下三角矩阵</dd>
+      <dd class="txt-center">aij=C，(0≤i<span class="warn">&lt;</span>j≤n，C为常数)</dd>
+      <figure>
+        <table class="matrix">
+          <tr>
+            <td class="bold">a00</td>
+            <td class="warn">C</td>
+            <td class="warn">C</td>
+            <td class="warn">C</td>
+          </tr>
+          <tr>
+            <td>a10</td>
+            <td class="bold">a11</td>
+            <td class="warn">C</td>
+            <td class="warn">C</td>
+          </tr>
+          <tr>
+            <td>a20</td>
+            <td>a21</td>
+            <td class="bold">a22</td>
+            <td class="warn">C</td>
+          </tr>
+          <tr>
+            <td>a30</td>
+            <td>a31</td>
+            <td>a33</td>
+            <td class="bold">a33</td>
+          </tr>
+        </table>
+        <figcaption>下三角矩阵</figcaption>
+      </figure>
+      <dd>存储</dd>
+      <dd>
+        <span>a00</span>
+        <span>a10</span>
+        <span>a11</span>
+        <span>a20</span>
+        <span>a21</span>
+        <span>a22</span>
+        <span>a30</span>
+        <span>a31</span>
+        <span>a32</span>
+        <span>a33</span>
+        <span class="warn">C</span>
+      </dd>
+      <dt>转置矩阵</dt>
+      <dd>将矩阵A的行列互换得到的新矩阵称为转置矩阵A<sup>T</sup></dd>
+      <figure>
+        <table class="matrix">
+          <tr>
+            <td>a00</td>
+            <td>a01</td>
+            <td>a02</td>
+            <td>a03</td>
+          </tr>
+          <tr>
+            <td>a10</td>
+            <td>a11</td>
+            <td>a12</td>
+            <td>a13</td>
+          </tr>
+          <tr>
+            <td>a20</td>
+            <td>a21</td>
+            <td>a22</td>
+            <td>a23</td>
+          </tr>
+          <tr>
+            <td>a30</td>
+            <td>a31</td>
+            <td>a33</td>
+            <td>a33</td>
+          </tr>
+        </table>
+        <figcaption>原矩阵A</figcaption>
+      </figure>
+      <figure>
+        <table class="matrix">
+          <tr>
+            <td>a00</td>
+            <td>a10</td>
+            <td>a20</td>
+            <td>a30</td>
+          </tr>
+          <tr>
+            <td>a01</td>
+            <td>a11</td>
+            <td>a21</td>
+            <td>a31</td>
+          </tr>
+          <tr>
+            <td>a02</td>
+            <td>a12</td>
+            <td>a22</td>
+            <td>a32</td>
+          </tr>
+          <tr>
+            <td>a03</td>
+            <td>a13</td>
+            <td>a33</td>
+            <td>a33</td>
+          </tr>
+        </table>
+        <figcaption>转置矩阵A<sup>T</sup></figcaption>
+      </figure>
+      <dt>稀疏矩阵 Sparse Matrix</dt>
+      <dd>稠密度：非零元素占矩阵所有元素的比值</dd>
+      <dd>矩阵稠密度&lt;5%的矩阵，即：矩阵含有大量0元素，且分布没有规律；仅仅是0元素比较多</dd>
+      <dd class="mb2">. 主要应用于大规模集成电路、计算机图形、图像处理</dd>
+      <dd>存储</dd>
+      <dd>只存储非0元素的信息</dd>
+      <dd>为了不丢失信息，实现无损解压，不仅要存储元素本身，还要存储元素的位置</dd>
+      <dd>数据结构参考定义</dd>
+      <pre>
+typedef struct Arr
+{
+    int row, col;
+    int data;
+} Array;</pre>
+    </dl>
+    <div id="footer"></div>
+    <script src="/utils/custom/footer.js"></script>
+  </div>
+</body>
+
+</html>

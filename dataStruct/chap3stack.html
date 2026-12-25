@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=No">
+  <title>栈 Stack</title>
+  <link rel="stylesheet" href="/css/reset.css">
+  <base target="_blank">
+</head>
+
+<body class="w">
+  <header>
+    <h1>Stack</h1>
+    <span>2022-09-22</span>
+  </header>
+  <dl>
+    <dt>栈的定义</dt>
+    <dd>限定操作的线性表：只能在线性表的一端操作</dd>
+    <dd>运行操作的一端是栈顶 top，另外一端为栈底 bottom/base</dd>
+    <dd><span class="warn">[约定]</span>a<sub>0</sub>为栈底；a<sub>i-1</sub>为栈顶</dd>
+    <dd>不包含任何元素的栈是空栈</dd>
+    <dd class="txt-center">
+      <img src="./chap3/s.png" alt="">
+    </dd>
+    <dt>栈的特点</dt>
+    <dd>操作：遵循后进先出的原则：LIFO-last in first out</dd>
+    <dd>数据进来：入栈、压栈、进栈</dd>
+    <dd>数据出去：退栈、弹栈、出栈</dd>
+    <dd>应用：临时保存数据，如函数调用、浏览器访问的前进和后退、文档编辑时的撤销、弹匣、汉诺塔等</dd>
+    <figure>
+      <img src="./chap3/s7.png" alt="">
+      <img src="./chap3/s8.png" alt="">
+      <img src="./chap3/s9.png" alt="">
+      <img src="./chap3/s10.png" alt="">
+      <figcaption>应用</figcaption>
+    </figure>
+    <dt>栈的抽象数据类型ADT</dt>
+    <dd>数据对象</dd>
+    <dd class="txt-center txt-big">D={ a<sub>i</sub> | a<sub>i</sub>∈Set, i=0,1,2,...,n-1}</dd>
+    <dd>数据关系</dd>
+    <dd class="txt-center txt-big">R={&lt;a<sub>i</sub>, a<sub>i+1</sub>&gt; |
+      a<sub>i</sub>,a<sub>i+1</sub>∈Set, i=0,1,2,...,n-2} </dd>
+    <table>
+      <caption>常见操作</caption>
+      <thead>
+        <tr>
+          <th>item</th>
+          <th>desc</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Init(&stack)</td>
+          <td>初始化</td>
+        </tr>
+        <tr>
+          <td>Clear(&stack)</td>
+          <td>清空</td>
+        </tr>
+        <tr>
+          <td>Destroy(&stack)</td>
+          <td>销毁</td>
+        </tr>
+        <tr>
+          <td>isEmpty(&stack)</td>
+          <td>是否为空</td>
+        </tr>
+        <tr>
+          <td>Length(&stack)</td>
+          <td>栈长度</td>
+        </tr>
+        <tr>
+          <td>Push(&stack, data)</td>
+          <td>入栈</td>
+        </tr>
+        <tr>
+          <td>Pop(&stack, &data)</td>
+          <td>出栈</td>
+        </tr>
+        <tr>
+          <td>Top(&stack, &el)</td>
+          <td>取栈顶</td>
+        </tr>
+        <tr>
+          <td>Display(&stack)</td>
+          <td>遍历</td>
+        </tr>
+      </tbody>
+    </table>
+  </dl>
+  <h2>顺序栈 Sequence Stack</h2>
+  <dl>
+    <dt>顺序栈的数据结构</dt>
+    <dd>使用一组地址连续的存储单元依次存放自栈底到栈顶的元素</dd>
+    <dd>top：指向栈顶元素的上一个位置</dd>
+    <dd>base：指向栈底；如果base为空，则栈不存在</dd>
+    <dd>top和base相同时，栈为空</dd>
+    <dd>size：栈的最大可用容量</dd>
+    <dd>[<span class="iconfont icon-keyboard"></span>]栈的数据结构</dd>
+    <dd>使用动态数组</dd>
+    <pre>
+typedef struct Stack{
+    Elemtype *top;
+    Elemtype *base;
+    int size; 
+}Stack;</pre>
+    <dd>用静态数组的实现</dd>
+    <pre>
+typedef struct Stack
+{
+    int data[maxSize];
+    int top;
+} Stack;</pre>
+    <dt>顺序栈的基本操作</dt>
+    <dd>2.1 初始化：栈顶top和栈底base相同</dd>
+    <pre>
+void Init(Stack *s)
+{
+    s->base = (Elemtype *)malloc(sizeof(Elemtype) * MaxSize);
+    if (!s->base)
+        exit(0);
+    s->top = s->base;
+    s->size = MaxSize;
+}</pre>
+    <div class="w100p txt-center">
+      <img src="./chap3/s0.png" alt="">
+    </div>
+    <dd>2.2 入栈：A入栈；栈顶top上移</dd>
+    <pre>
+Status Push(Stack *s, Elemtype data)
+{
+    // Stack Full
+    if (s->top - s->base >= s->size)
+        exit(0);
+    *(s->top) = data;
+    s->top++;
+    return OK;
+}</pre>
+    <div class="w100p txt-center">
+      <img src="./chap3/s1.png" alt="">
+    </div>
+    <dd>2.3 出栈：C出栈，栈顶top下移</dd>
+    <pre>
+Status Pop(Stack *s, Elemtype *data)
+{
+    // Stack Empty
+    if (s->top == s->base)
+        return ERROR;
+    //*e = *--(s->top);
+    s->top--;
+    *data = *(s->top);
+    return OK;
+}</pre>
+    <div class="w100p txt-center">
+      <img src="./chap3/s2.png" alt="">
+    </div>
+    <dd>2.4 取栈顶：获取B，栈顶top不变</dd>
+    <pre>
+Status Top(Stack *s, Elemtype *data)
+{
+    if (s->top > s->base)
+    {
+        *data = *(s->top - 1);
+        return OK;
+    }
+    return ERROR;
+}</pre>
+    <div class="w100p txt-center">
+      <img src="./chap3/s3.png" alt="">
+    </div>
+    <dd>2.5 栈的长度</dd>
+    <pre>
+Status Length(Stack *s)
+{
+    return s->top - s->base;
+}</pre>
+    <dd>2.6 栈是否为空</dd>
+    <pre>
+Status IsEmpty(Stack *s)
+{
+    return (s->base == s->top) ? OK : ERROR;
+}</pre>
+    <dd>2.7 清空栈</dd>
+    <pre>
+void Clear(Stack *s)
+{
+    s->top = s->base;
+}</pre>
+    <dd>2.8 销毁栈</dd>
+    <pre>
+void Destroy(Stack *s)
+    {
+    if (s != NULL)
+    {
+        free(s->base);
+        s->top = s->base = NULL;
+        s->size = 0;
+    }
+}</pre>
+    <dd>2.9 遍历栈</dd>
+    <dd>当p不等于top时，将p地址处的值输出；p++</dd>
+    <dd>可以使用top或base遍历栈吗<span class="iconfont icon-help"></span></dd>
+    <pre>
+void Display(Stack *s)
+{
+    int i = 0;
+    int len=Length(s);
+    int *p=s->base;
+    if (!len)
+        return;
+    while (i &lt; len)
+    {
+        printf("%d->", *p);
+        i++;
+        p++;
+    }
+    printf("NULL\n");
+}</pre>
+    <div class="tips">
+      <p>top指向当前栈顶元素本身/最后一个有效数据</p>
+      <p>入栈：先 top++，再赋值 *top = data</p>
+      <p>出栈：先取 *top，再 top--</p>
+      <p>判空：通常 top == -1 或 top == base - 1</p>
+    </div>
+    <!-- <dt>顺序栈的参考代码</dt>
+    <pre>
+//动态数组
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+    
+#define ERROR 0
+#define OK 1
+
+#define MaxSize 10
+
+typedef int Status;
+typedef int Elemtype;
+
+typedef struct Stack
+{
+    Elemtype *top;
+    Elemtype *base;
+    int size;
+} Stack;
+
+void Init(Stack *s)
+{
+    s->base = (Elemtype *)malloc(sizeof(Elemtype) * MaxSize);
+    if (!s->base)
+        exit(0);
+    s->top = s->base;
+    printf("%p\n",s->base);
+    s->size = MaxSize;
+}
+
+Status Push(Stack *s, Elemtype data)
+{
+    // Stack Full
+    if (s->top - s->base >= s->size)
+        exit(0);
+    *(s->top) = data;
+    s->top++;
+    return OK;
+}
+
+Status Pop(Stack *s, Elemtype *data)
+{
+    // Stack Empty
+    if (s->top == s->base)
+        return ERROR;
+    //*e = *--(s->top);
+    s->top--;
+    *data = *(s->top);
+    return OK;
+}
+
+Status Top(Stack *s, Elemtype *data)
+{
+    if (s->top > s->base)
+    {
+        *data = *(s->top - 1);
+        return OK;
+    }
+    return ERROR;
+}
+
+Status Length(Stack *s)
+{
+    return s->top - s->base;
+}
+
+Status IsEmpty(Stack *s)
+{
+    return (s->base == s->top) ? OK : ERROR;
+}
+
+void Clear(Stack *s)
+{
+    s->top = s->base;
+}
+
+void Destroy(Stack *s)
+{
+    if (s != NULL)
+    {
+        free(s->base);
+        s->top = s->base = NULL;
+        s->size = 0;
+    }
+}
+
+void Display(Stack *s)
+{
+    int i = 0;
+    int len = Length(s);
+    int *p = s->base;
+    if (!len)
+        return;
+    while (i &lt; len)
+    {
+        printf("%d->", *p);
+        i++;
+        p++;
+    }
+    printf("NULL\n");
+}
+
+void DisplayAdv(Stack s, void (*visit)(Elemtype))
+{
+    while (IsEmpty(&s))
+    {
+        visit(*s.base++);
+    }
+}
+
+void Dec2bin(Stack *s, int num)
+{
+    int i,temp,res,len;
+    while (num > 0)
+    {
+        temp = num % 2;
+        num = (int)num / 2;
+        Push(s, temp);
+    }
+    len=Length(s);
+    // WHY NOT???
+    // for ( i = 0; i &lt; Length(s); i++)
+    for ( i = 0; i &lt; len; i++)
+    {
+        Pop(s,&res);
+        printf("%d",res);
+    }    
+}
+
+int main()
+{
+    int i, value, length;
+    Elemtype e;
+    Stack *s;
+    printf("%p\n",s->base);
+
+    Init(s);
+    printf("%p\n",s->base);
+    for (i = 0; i &lt; 10; i++)
+        Push(s, i);
+    length = Length(s);
+    printf("data in stack:\n");
+    Display(s);
+
+    IsEmpty(s);
+    length = Length(s);
+
+    Pop(s, &e);
+    Top(s, &e);
+    printf("Top is %d, length is %d\n", e, Length(s));
+
+    Clear(s);
+    length = Length(s);
+
+    // decimal to binary
+    printf("decimal to binary---------------\n");
+    printf("please input a number->");
+    scanf("%d",&value);
+    Dec2bin(s, value);
+    Destroy(s);
+
+    return 0;
+}</pre>
+    <pre>
+//静态数组
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+        
+#define maxSize 10
+#define TRUE 1
+#define FALSE 0
+
+typedef struct Stack
+{
+    int data[maxSize];
+    int top;
+} Stack;
+
+Stack *Init();
+int IsEmpty(Stack *s);
+int Push(Stack *s, int data);
+int Pop(Stack *s, int *data);
+int Top(Stack *s, int *data);
+void Clear(Stack *s);
+void Show(Stack *s);
+void Dec2bin(Stack *s, int num);
+
+int main(void)
+{
+    int res;
+    Stack *s = Init();
+    printf("please input a number->");
+    scanf("%d", &res);
+    printf("Decimal number: \t%d\n", res);
+    printf("Binary number: \t\t");
+    Dec2bin(s, res);
+    return 0;
+}
+Stack *Init()
+{
+    Stack *s = (Stack *)malloc(sizeof(Stack));
+    s->top = -1;
+    printf("Init done\n");
+    return s;
+}
+
+int IsEmpty(Stack *s)
+{
+    return (s->top == -1) ? TRUE : FALSE;
+}
+
+int Push(Stack *s, int data)
+{
+    if (s->top == maxSize - 1)
+    {
+        printf("Stack Full\n");
+        return FALSE;
+    }
+    s->data[s->top] = data;
+    s->top++;
+    return TRUE;
+}
+
+int Pop(Stack *s, int *data)
+{
+    if (s->top == -1)
+    {
+        printf("Stack Empty\n");
+        return FALSE;
+    }
+    s->top--;
+    *data = s->data[s->top];
+    return TRUE;
+}
+
+int Top(Stack *s, int *el)
+{
+    if (s->top == -1)
+    {
+        printf("Stack Empty\n");
+        return FALSE;
+    }
+    *el = s->data[s->top - 1];
+    printf("Stack top done\n");
+    return TRUE;
+}
+
+void Clear(Stack *s)
+{
+    s->top = -1;
+}
+
+void Show(Stack *s)
+{
+    int res;
+    while (s->top > -1)
+    {
+        Pop(s, &res);
+        printf("%d", res);
+    }
+    printf("\n");
+}
+
+void Dec2bin(Stack *s, int num)
+{
+    int rem;
+    char *str;
+    while (num > 0)
+    {
+        rem = num % 2;
+        num = (int)num / 2;
+        Push(s, rem);
+    }
+    Show(s);
+}</pre> -->
+  </dl>
+  <h2>链栈 Linked Stack</h2>
+  <dl>
+    <dt>链式栈的特点</dt>
+    <dd>不需要头结点</dd>
+    <dd>不存在栈满的情况</dd>
+    <dd>top = NULL表示空栈</dd>
+    <dt>链栈的数据结构</dt>
+    <dd>1. 不带头节点的链栈</dd>
+    <pre>
+typedef struct Node
+{
+    int data;
+    struct Node *next;
+} Node, Stack;</pre>
+    <dd>2. 带头节点的链栈</dd>
+    <pre>
+typedef struct Node
+{
+    int data;
+    struct Node *next;
+} Node;
+
+typedef struct Stack
+{
+    Node *top;
+    int count;
+} Stack;</pre>
+    <!-- <dt>链栈的参考代码</dt>
+    <pre>
+//不带头节点的链栈
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct Node
+{
+    int data;
+    struct Node *next;
+} Node, Stack;
+
+Stack *Init()
+{
+    Node *s = NULL;
+    printf("%p\n", s);
+    return s;
+}
+
+Stack *Push(Stack *s, int data)
+{
+    Node *node = (Node *)malloc(sizeof(Node));
+    node->next = s;
+    node->data = data;
+    return node;
+}
+
+void pop(Stack *s, int *data)
+{
+    if (!s)
+        return;
+    *data = s->data;
+    Node *node = s;
+    s = s->next;
+    free(node);
+}
+
+int top(Stack *s)
+{
+    return s ? s->data : -1;
+}
+
+Stack *Clear(Stack *s){
+    Node *node=s;
+    Node *tmp;
+    while (node)
+    {
+        tmp=node;
+        node=node->next;
+        free(tmp);
+    }
+    return node;    
+}
+
+void Traverse(Stack *s)
+{
+    int res;
+    Node *p =s;
+    while (p)
+    {
+        res=p->data;
+        printf("%d->", res);
+        p=p->next;
+    }
+        printf("NULL\n");
+}
+// 10 -> 2
+void Dec2bin(Stack *s, int num)
+{
+    int rem;
+    while (num > 0)
+    {
+        rem = num % 2;
+        s=Push(s, rem);
+        num = (int)num / 2;
+    }
+    Traverse(s);
+}
+
+int main(void)
+{
+    Stack *s;
+    printf("%p\n", s);
+    s = Init();
+    printf("%p\n", s);
+    s=Push(s,1);
+    s=Push(s, 11);
+    s=Push(s, 2);
+    s=Push(s, 3);
+    s=Push(s, 10);
+    Traverse(s);
+    s = Clear(s);
+    Dec2bin(s, 5);
+    s = Clear(s);
+    return 0;
+}</pre>
+    <pre>
+//带头节点的链栈
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+typedef struct Node
+{
+    int data;
+    struct Node *next;
+} Node;
+
+typedef struct Stack
+{
+    Node *top;
+    int count;
+} Stack;
+
+// 初始化栈就是创建一个结构体变量
+Stack *Init()
+{
+    Stack *stack = (Stack *)malloc(sizeof(Stack));
+    stack->top = NULL;
+    stack->count = 0;
+    printf("Stack Init done\n");
+    return stack;
+}
+// 链表的头插法
+void Push(Stack *s, int data)
+{
+    Node *node = (Node *)malloc(sizeof(Node));
+    node->data = data;
+    node->next = s->top;
+    s->top = node;
+    s->count++;
+}
+
+void Pop(Stack *s, int *res)
+{
+    if (!s->top)
+        return;
+    Node *node = s->top;
+    s->top = node->next;
+    s->count--;
+    *res = node->data;
+    free(node);
+}
+
+int Top(Stack *s, int *res)
+{
+    if (s->top){
+        *res = s->top->data;
+        return 0;
+    }
+    return -1;
+}
+
+void Traverse(Stack *s)
+{
+    Node *node = s->top;
+    while (node)
+    {
+        printf("%d->", node->data);
+        node = node->next;
+    }
+    printf("Null\n");
+}
+
+int isEmpty(Stack *s)
+{
+    return s->count ? 1 : 0;
+}
+
+void Clear(Stack *s){
+    Node *node;
+    while (s->top)
+    {        
+        node=s->top;
+        s->top=node->next;
+        free(node);
+    }    
+    s->count=0;
+}
+
+void Dec2bin(Stack *s, int num)
+{
+    int rem;
+    while (num > 0)
+    {
+        rem = num % 2;
+        Push(s, rem);
+        num = (int)num / 2;
+    }
+    Traverse(s);
+}
+
+int main(void)
+{
+    int res;
+    Stack *s = Init();
+    Dec2bin(s, 9);
+    Clear(s);
+    isEmpty(s);
+    Push(s, 1);
+    Push(s, 11);
+    Push(s, 2);
+    Push(s, 3);
+    Push(s, 10);
+    Traverse(s);
+    Pop(s, &res);
+    Pop(s, &res);
+    Traverse(s);
+    Pop(s, &res);
+    Traverse(s);
+    Top(s, &res);
+    Pop(s, &res);
+    Top(s, &res);
+    Pop(s, &res);
+    Top(s, &res);
+    return 0;
+}</pre> -->
+  </dl>
+  <div id="footer"></div>
+  <script src="/utils/custom/footer.js"></script>
+</body>
+
+</html>
