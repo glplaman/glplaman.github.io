@@ -20,6 +20,7 @@
       <a href="#oper"><span>方法</span> <span>Methods</span></a>
       <a href="#sort"><span>排序</span> <span>Sort</span></a>
       <a href="#other"><span>其它</span> <span>Other</span></a>
+      <a href="#drill"><span>练习</span> <span>Drill</span></a>
       <a href="#summary"><span>总结</span> <span>Summary</span></a>
       <a href="#homework"><span>作业</span> <span>Homework</span></a>
     </aside>
@@ -72,9 +73,10 @@ temp = chars, nums</pre>
 temp = [1, 2, 3, 4], [5, 6, 7, 8]</pre> -->
           <dt>list()</dt>
           <dd>使用构造函数 type constructor</dd>
-          <pre>chars = list() # []</pre>
+          <pre>chars = list() # [] 空列表</pre>
           <pre>letters = list("abc") # ['a','b','c']</pre>
-          <pre>nums = list( range(5) ) # [0,1,2,3,4]</pre>
+          <pre>nums = list( range(0, 5) ) # [0,1,2,3,4]</pre>
+          <pre>nums = list( range(5) ) # [0,1,2,3,4] 默认从0开始</pre>
           <dt>[y for x in iterable condition]</dt>
           <dd>使用列表推导式 list comprehension</dd>
           <dd>y：由 x 获取/导出新的数据；通常是 x 的表达式</dd>
@@ -102,37 +104,39 @@ nums = [x for x in range(5) if x > 2]</pre>
               sequence operations</a>
           </dd>
           <dt>访问 Access</dt>
-          <dd>根据索引访问</dd>
+          <dd>根据索引访问 - <strong>查</strong></dd>
           <dd>索引溢出时，会告警</dd>
           <pre>[1,2,3,4,5][0] # 1</pre>
           <pre>[1,2,3,4,5][-1] # 5</pre>
           <pre>[1,2,3,4,5][5] # IndexError: list index out of range</pre>
           <dt>修改 Modified</dt>
-          <dd>利用有效索引值重新赋值</dd>
+          <dd>利用有效索引值重新赋值 - <strong>改</strong></dd>
           <pre>[1,2,3,4,5][1] = 88</pre>
           <dt>List.append(element)</dt>
-          <dd>尾部添加/尾插；返回值为 None</dd>
+          <dd>尾部添加/尾插 - <strong>插</strong></dd>
+          <dd>成功返回值为 None</dd>
           <pre>
 nums = [1,2,3,4,5]
 nums.append(88) # [1,2,3,4,5,88]
 print(nums.append(99)) # None；[1,2,3,4,5,88,99]
 print(num) # 列表尾部依次增加了88、99</pre>
           <dt>List.insert(index, element)</dt>
-          <dd>在指定位置插入元素，当前位置原有元素和后续元素依次向后移动</dd>
+          <dd>在指定位置插入元素 - <strong>插</strong></dd>
+          <dd>当前位置原有元素和后续元素依次向后移动</dd>
           <pre>[1,2,3,4,5].insert(0,77) # 0号位置插入/头插 77 [77,1,2,3,4,5]</pre>
           <pre>[1,2,3,4,5].insert(1,66) # 1号位置插入 66 [1,66,2,3,4,5]</pre>
           <dd>extend</dd>
           <dd>+</dd>
           <pre>nums + chars</pre>
           <dt>List.pop([index])</dt>
-          <dd>删除指定位置的元素</dd>
+          <dd>删除指定位置的元素 - <strong>删</strong></dd>
           <dd>如果不指定 index，则删除列表最后一个元素</dd>
           <dd>返回被删除的元素，即：可以使用变量接收</dd>
           <pre>[1,2,3,4,5].pop() # [1,2,3,4]</pre>
           <pre>el = [1,2,3,4,5].pop() # el = 5</pre>
           <pre>[1,2,3,4,5].pop(2) # [1,2,4,5]</pre>
           <dt>List.remove(element)</dt>
-          <dd>删除指定元素 </dd>
+          <dd>删除指定元素 - <strong>删</strong></dd>
           <dd>如果元素不存在，会抛出异常</dd>
           <dd>如果有多个相同元素，只删除遍历到的第一个元素</dd>
           <dd>执行结果为 None，即：无法获取删除的元素</dd>
@@ -212,12 +216,6 @@ stus.sort(key=lambda x: len(x["name"]))</pre>
           <dd>全局函数</dd>
           <dd>排序结果为一个新的列表</dd>
           <dd>不会改变原来列表</dd>
-          <dt>del</dt>
-          <dd>语句；不是一个函数</dd>
-          <dd>删除元素</dd>
-          <dd>无法获取删除的元素</dd>
-          <pre>del [1,2,3,4,5][0] # [2,3,4,5]</pre>
-          <dd>针对数字序列的函数</dd>
           <dt>min(List)</dt>
           <dd>最小值</dd>
           <pre>min([1,2,3,4,5]) # 1</pre>
@@ -227,10 +225,33 @@ stus.sort(key=lambda x: len(x["name"]))</pre>
           <dt>sum(List)</dt>
           <dd>求和</dd>
           <pre>sum([1,2,3,4,5]) # 15</pre>
+          <dt>del</dt>
+          <dd>语句；不是一个函数</dd>
+          <dd>删除元素</dd>
+          <dd>无法获取删除的元素</dd>
+          <pre>del [1,2,3,4,5][0] # [2,3,4,5]</pre>
+          <dd>针对数字序列的函数</dd>
         </dl>
+      </section>
+      <h2 id="Drill">练习 Drill</h2>
+      <section>
+        <div class="demo">遍历列表</div>
+        <ol>
+          <li>根据元素遍历</li>
+          <pre></pre>
+          <li>根据元素位序遍历</li>
+          <pre></pre>
+        </ol>
       </section>
       <h2 id="summary">总结 summary</h2>
       <section>
+        <ul>
+          <li>创建</li>
+          <li>增</li>
+          <li>删</li>
+          <li>改</li>
+          <li>查</li>
+        </ul>
         <table>
           <caption>List 方法</caption>
           <thead>
@@ -284,10 +305,6 @@ stus.sort(key=lambda x: len(x["name"]))</pre>
               <td>列表长度</td>
             </tr>
             <tr>
-              <td>del List(index)</td>
-              <td>删除列表元素</td>
-            </tr>
-            <tr>
               <td>min(List)</td>
               <td>最小值</td>
             </tr>
@@ -298,6 +315,10 @@ stus.sort(key=lambda x: len(x["name"]))</pre>
             <tr>
               <td>sum(List)</td>
               <td>求和</td>
+            </tr>
+            <tr>
+              <td>del List(index)</td>
+              <td>删除列表元素</td>
             </tr>
           </tbody>
         </table>

@@ -33,33 +33,34 @@
     <dl>
       <dt>概述 Overview</dt>
       <dd>序列的一种</dd>
-      <dd>生成一定范围的数字 numbers</dd>
+      <dd>生成一定范围的数字 numbers - 范围对象</dd>
+      <dd>要看到里面的具体数字，需要把它转换成列表（list），或者用循环遍历</dd>
       <dd>不可变 immutable sequence </dd>
       <dd>更多信息，请访问 <a href="https://docs.python.org/3/library/stdtypes.html#ranges">Python - range</a></dd>
       <dt>语法 Syntax</dt>
       <pre>class range([start=0,] stop[, step=1])</pre>
       <dd>参数必须是整型 integers</dd>
-      <dd>1个值的时候，表示 stop；start=0；step=1</dd>
-      <dd>2个值的时候，表示 start 和 stop，step=1</dd>
-      <dd>3个值的时候，表示 start、stop 和 step</dd>
-      <ol>
-        <li>step 为正数/positive ，序列从 start <strong>递增</strong>到 stop</li>
-        <pre>
+      <dd>默认开始start为0，步进step为1</dd>
+      <dd>step 为正数/positive ，序列从 start <strong>递增</strong>到 stop</dd>
+      <pre>
 r[i] = start + step*i
 i >= 0 and r[i] &lt; stop</pre>
-        <pre>range(2,5) # 2,3,4</pre>
-        <pre>range(0,5,2) # 0,2,4</pre>
-        <pre>range(5) # 0 1 2 3 4</pre>
-        <li>step 为负数/negative ，序列从 start <strong>递减</strong>到 stop</li>
-        <pre>
+      <dd>step 为负数/negative ，序列从 start <strong>递减</strong>到 stop</dd>
+      <pre>
 r[i] = start + step*i
 i >= 0 and r[i] &gt; stop</pre>
-        <pre>range(5,2,-1) # 5，4，3</pre>
-        <pre>range(0,-5,-1) # 0 -1 -2 -3 -4</pre>
-        <pre>range(2,-5,-1) # 2 1 0 -1 -2 -3 -4</pre>
-        <pre>range(-2,-5,-1) # -2 -3 -4</pre>
-        <pre>range(-5,-2) # -5 -4 -3</pre>
-      </ol>
+      <dd>1个值的时候，表示 stop；start=0；step=1</dd>
+      <pre>range(5) # 0 1 2 3 4</pre>
+      <dd>2个值的时候，表示 start 和 stop，step=1</dd>
+      <pre>range(2,5) # 2,3,4</pre>
+      <dd>3个值的时候，表示 start、stop 和 step</dd>
+      <pre>range(0,5,2) # 0,2,4</pre>
+      <dd>步进为负数的情况</dd>
+      <pre>range(5,2,-1) # 5，4，3</pre>
+      <pre>range(0,-5,-1) # 0 -1 -2 -3 -4</pre>
+      <pre>range(2,-5,-1) # 2 1 0 -1 -2 -3 -4</pre>
+      <pre>range(-2,-5,-1) # -2 -3 -4</pre>
+      <pre>range(-5,-2) # -5 -4 -3</pre>
       <dd>特殊的</dd>
       <pre>range(5,2) # 空；5没有办法递增到2</pre>
       <pre>range(-2,-5) # 空；-2没有办法递增到-5</pre>
@@ -71,19 +72,13 @@ i >= 0 and r[i] &gt; stop</pre>
       <pre>list(range(-2,-5)) # []</pre>
       <pre>list(range(5,2,-1)) # [5,4,3]</pre>
       <pre>list(range(-2,-5,-1)) # [-2,-3,-4]</pre>
-    </dl>
-    <h2>Summary & Homework</h2>
-    <dl>
-      <dt>Homework</dt>
-      <ol>
-        <li>使用2种方法，生成 1-21 的奇数序列</li>
-        <!-- list(range(1,22,2)) -->
-        <!-- [x for x in range(22) if x%2!=0] -->
-        <li>使用2种方法，生成 1-21 能被3整除的序列</li>
-        <!-- list(range(3,21,3)) -->
-        <!-- [x for x in range(3,21) if x%3==0] -->
-        <!-- [x for x in range(21) if x%3==0 and x>0] -->
-      </ol>
+      <div class="demo">使用2种方法，生成 1-21 的奇数序列</div>
+      <!-- list(range(1,22,2)) -->
+      <!-- [x for x in range(22) if x%2!=0] -->
+      <div class="demo">使用2种方法，生成 1-21 能被3整除的序列</div>
+      <!-- list(range(3,21,3)) -->
+      <!-- [x for x in range(3,21) if x%3==0] -->
+      <!-- [x for x in range(21) if x%3==0 and x>0] -->
     </dl>
     <div id="footer"></div>
   </div>
