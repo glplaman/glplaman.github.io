@@ -30,12 +30,10 @@
       </div>
     </header>
     <dl>
+      <dt>概述 Overview</dt>
       <dd>无序 unordered</dd>
       <dd><a href="https://docs.python.org/3/glossary.html#term-hashable">可哈希的 hashable</a></dd>
-      <dd>唯一</dd>
-      <dd>数据去重 removing duplicates</dd>
-      <dd>支持集合运算：并、交、差</dd>
-      <dd>不支持序列的索引、切片等操作</dd>
+      <dd>所有元素<strong>唯一</strong> ；可用于 <strong>数据去重</strong> removing duplicates</dd>
       <dd>更多信息，请访问 <a href="https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset">Python - set</a>
       </dd>
       <dt>创建 Creation</dt>
@@ -59,7 +57,7 @@ s = {c for c in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] if c > 5}
 # {'6', '8', '4', '9', '5', '2', '3', '1', '7', '0'}
 # {'6', '0', '1', '5', '4', '2', '9', '7', '8', '3'}
 s = set("0123456789")</pre>
-      <table>
+      <table style="max-width: 550px;">
         <caption>list vs set</caption>
         <thead>
           <tr>
@@ -91,51 +89,111 @@ s = set("0123456789")</pre>
         </tbody>
       </table>
     </dl>
-    <h2>操作 Operation</h2>
+    <h2>运算符 Operator</h2>
     <dl>
-      <dd>不支持索引/下标访问；不支持切片 slice</dd>
+      <dd>支持集合运算：并、交、差</dd>
+      <dd>不支持索引/下标访问</dd>
+      <dd>不支持切片 slice</dd>
+      <dd>不支持 +</dd>
       <pre>
 s[0]
 s[0:2]
 # TypeError: 'set' object is not subscriptable</pre>
-      <dt>遍历 for</dt>
-      <dt>并集 union(s) |</dt>
-      <dd>不支持 +</dd>
+      <dt>a - b</dt>
+      <dd>差集</dd>
+      <dd>a有，b没有</dd>
+      <dd>对应方法：a.difference(b)</dd>
+      <dt>a | b</dt>
+      <dd>或；并集</dd>
+      <dd>a有或b有(去重)</dd>
+      <dd>对应方法：a.union(b)</dd>
+      <dt>a & b</dt>
+      <dd>与；交集</dd>
+      <dd>a 和 b 都有</dd>
+      <dd>对应方法：a.intersection(b)</dd>
+      <dt>a ^ b</dt>
+      <dd>异或；属于 a 或 b，但是a、b不能同时有</dd>
+      <dd>对应方法：a.symmetric_difference(b)</dd>
+      <div class="demo">数据操作</div>
       <pre>
-s = {0, 1, 2, 3, 4, 5, 6}
-t = {5, 6, 7, 8, 9}
-n = s.union(t)
-# {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}</pre>
-      <dt>交集 intersection &</dt>
-      <pre>
-s = {0, 1, 2, 3, 4, 5, 6}
-t = {5, 6, 7, 8, 9}
-n = s.intersection(t)
-# {5, 6}</pre>
-      <dt>差集 difference() -</dt>
-      <pre>
-s = {0, 1, 2, 3, 4, 5, 6}
-t = {5, 6, 7, 8, 9}
-n = s.difference(t)
-# {0, 1, 2, 3, 4}
-      </pre>
-      <dt>增加 add(ele)</dt>
-      <pre>
-s = {0, 1, 2, 3, 4}
-s.add(5)</pre>
-      <dt>删除 remove(ele)</dt>
-      <dd>删除指定元素；如果元素不存在，会告警</dd>
-      <dt>丢弃 discard(ele)</dt>
-      <dd>丢弃指定元素；如果元素不存在，也不会告警</dd>
-      <dt>lens(s)</dt>
-      <dt>x in s</dt>
-      <dt>x not in s</dt>
-      <dt>pop()</dt>
-      <dd>删除并返回一个元素；该元素是随机的，不确定是哪个</dd>
-      <dd>如果集合为空，则告警</dd>
-      <pre>KeyError: 'pop from an empty set'</pre>
-      <dt>clear()</dt>
-      <dd>清空集合</dd>
+>>> s0={1,2,3}
+>>> s1={3,4,5}
+
+>>> 1 in s0
+True
+
+>>> 5 not in s0
+True
+
+>>> 5 not in s1
+False
+
+>>> s0 - s1
+{1, 2}
+
+>>> s0 | s1
+{1, 2, 3, 4, 5}
+
+>>> s0 & s1
+{3}
+
+>>> s0 ^ s1
+{1, 2, 4, 5}
+
+>>></pre>
+      <div class="tips">
+        <p>运算符：两边必须都是集合 set</p>
+        <p>方法调用：参数可以是任何可迭代对象，如列表、元组等，不局限于集合</p>
+      </div>
+      <table style="max-width: 550px;">
+        <caption>常用操作</caption>
+        <thead>
+          <tr>
+            <th>item</th>
+            <th>desc</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>x in s</td>
+            <td>遍历；元素存在</td>
+          </tr>
+          <tr>
+            <td>x not in s</td>
+            <td>遍历；元素不存在</td>
+          </tr>
+          <tr>
+            <td>clear()</td>
+            <td>清空集合</td>
+          </tr>
+          <tr>
+            <td>lens(s)</td>
+            <td>长度</td>
+          </tr>
+          <tr>
+            <td>remove(ele)</td>
+            <td>删除指定元素
+              <br>如果元素不存在，会告警
+            </td>
+          </tr>
+          <tr>
+            <td>discard(ele)</td>
+            <td>丢弃指定元素
+              <br>如果元素不存在，也不会告警
+            </td>
+          </tr>
+          <tr>
+            <td>add(ele)</td>
+            <td>增加</td>
+          </tr>
+          <tr>
+            <td>pop()</td>
+            <td>删除并返回一个元素；该元素是随机的，不确定是哪个
+              <br>如果集合为空，则告警
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </dl>
     <div id="footer"></div>
   </div>

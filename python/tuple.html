@@ -30,10 +30,11 @@
       </div>
     </header>
     <dl>
+      <dt>概述 Overview</dt>
       <dd>序列的一种</dd>
       <dd>不可变序列 immutable sequences</dd>
-      <dd>数据一旦定义，创建的时候是什么就是什么，不可更改，移动、删除、添加，只能通过索引访问或切片</dd>
-      <dd>可以把元组当作只读的列表。。。封装数据，不希望数据被篡改，仅仅提供使用 - const</dd>
+      <dd>数据一旦定义，创建的时候是什么就是什么，<strong>不可</strong> 更改，移动、删除、添加，<strong>只能</strong> 通过索引访问或切片</dd>
+      <dd>可以把元组当作 <strong>只读</strong> 的列表。。。封装数据，不希望数据被篡改，仅仅提供使用 - const</dd>
       <dd>任意类型、可重复</dd>
       <dd>更多信息，请访问 <a href="https://docs.python.org/3/library/stdtypes.html#tuples">Python - tuple</a></dd>
       <dt>创建 Creation</dt>
@@ -53,9 +54,28 @@ t = tuple("hi, there.")
       <div>3. 其它方法</div>
       <dd>可以不需要括号，直接给出数据，以逗号分隔 - Separating items with commas</dd>
       <pre>t = 1, 2, 3</pre>
-      <dd>如果只有1个数据，IDE 会自动添加括号；只有一个数据请使用逗号结束 - trailing comma</dd>
-      <pre>t = 2,</pre>
-      <table>
+      <dd>如果只有1个数据，请使用逗号结束 - trailing comma；部分 IDE 会自动添加括号</dd>
+      <div class="demo">基本操作</div>
+      <pre>
+>>> t=10
+>>> type(t)
+&lt;class 'int'&gt;
+>>> t=10,
+>>> type(t)
+&lt;class 'tuple'&gt;
+>>> t[0]
+10
+>>> t[0]=1
+Traceback (most recent call last):
+  File "&lt;python-input-7>", line 1, in &lt;module>
+    t[0]=1
+    ~^^^
+TypeError: 'tuple' object does not support item assignment
+>>> l=list(t)
+>>> type(l)
+&lt;class 'list'&gt;
+>>></pre>
+      <table style="max-width: 550px;">
         <caption>list vs tuple</caption>
         <thead>
           <tr>

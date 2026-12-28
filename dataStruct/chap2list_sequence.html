@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=No">
+  <title>顺序表 Sequenced List</title>
+  <link rel="stylesheet" href="/css/reset.css">
+  <base target="_blank">
+</head>
+
+<body>
+  <div class="w">
+    <header>
+      <h1>Sequenced List</h1>
+      <span>2022-09-22</span>
+    </header>
+    <dl>
+      <dt>顺序表的存储</dt>
+      <dd>定义：把逻辑上相邻的数据元素存储在 <strong>物理上相邻</strong> 的存储单元中的存储结构</dd>
+      <dd>方法：用一组地址连续的存储单元依次存储线性表的元素，通过数组来实现</dd>
+      <dd>特点：访问效率高：邻近存储；修改效率低：增加和删除需要移动大量数据节点</dd>
+      <div class="tips">
+        <p>逻辑上连续；存储上也连续</p>
+      </div>
+      <dt>顺序表的数据结构</dt>
+      <pre>
+#define MaxSize 20
+
+typedef struct
+{
+    int *data;
+    int len;
+}List;</pre>
+      <dt>顺序表的基本操作</dt>
+      <dd>.函数的返回类型</dd>
+      <dd>.异常的处理</dd>
+      <dd>1. 初始化</dd>
+      <dd>创建一个<strong>总</strong>长度为MaxSize的<strong>空</strong>数组</dd>
+      <dd>内存管理：<strong>realloc</strong></dd>
+      <dd>参数传递：如何把地址传出来???</dd>
+      <pre>
+//[代码1]
+int Init(List *list)
+{    
+    list->data = (int *)malloc(sizeof(int) * MaxSize);
+    if (list->data)
+    {
+        list->len = 0;
+        return 0;
+    }
+    else
+    {
+        return -1;
+    }
+}</pre>
+      <pre>
+//[代码2]
+int Init(List *list)
+{    
+    list->data = (int *)malloc(sizeof(int) * MaxSize);
+    if (!list->data)
+    {
+        return -1;
+    }
+    list->len = 0;
+}</pre>
+      <pre>
+//[代码3]
+int Init(List *list)
+{
+    list->data = (int *)malloc(sizeof(int) * MaxSize);
+    if (list->data)
+    {
+        list->len = 0;
+        return 0;
+    }
+    return -1;
+}</pre>
+      <pre>
+//[代码4]
+int Init(List *list)
+{
+    list->data = (int *)malloc(sizeof(int) * MaxSize);
+    return list->data ? list->len : -1;
+}</pre>
+      <pre>
+//[代码5]
+void Init(List *list)
+{
+    list->data = (int *)malloc(sizeof(int) * MaxSize);
+    if (!list->data)
+    {
+        printf("init fail\n");
+        return;
+    }
+    list->len = 0;
+    printf("init ok\n");
+}</pre>
+      <dd>2. 赋值assign</dd>
+      <dd>为线性表的某个或某些元素赋值</dd>
+      <pre>
+//利用数组名和地址偏移量赋值
+*(list->data +i) = val;</pre>
+      <pre>
+//利用数组元素索引赋值
+list->data[i] = val;</pre>
+      <pre>
+//利用数组对线性表整体赋值
+void assign(List *list, int arr[], int len)
+{
+    int i;
+    for (i = 0; i &lt; len; i++)
+    {
+        list->data[i] = arr[i];
+        list->len++;
+    }
+}</pre>
+      <pre>
+//利用输入scanf对线性表整体赋值</pre>
+      <dd>3. 读getAt</dd>
+      <dd>根据位置/索引index取值el</dd>
+      <dd>取到的值如何传递出去?</dd>
+      <pre>
+//赋值出去
+void getAt(List *list, int ind, int *res)
+{
+    if (ind &lt; 0 || ind &gt; list->len - 1)
+    {
+        printf("get-index overfollow.\n");
+        return;
+    }
+    *res = list-&gt;data[ind];
+}</pre>
+      <pre>
+//return出去
+int getAt(List *list, int ind)
+{
+    if (ind &lt; 0 || ind &gt; list-&gt;len - 1)
+    {
+        return -1;
+    }
+    return list-&gt;data[ind];
+}</pre>
+      <dd>4. 插入insertAt</dd>
+      <dd>在线性表某个位置插入元素</dd>
+      <dd>头插?尾插?</dd>
+      <pre>
+void insertAt(List *list, int ind, int el)
+{
+    if (ind &lt; 0 || ind > list->len || ind > MaxSize)
+    {
+        printf("insert-index overfollow\n");
+        return;
+    }
+    int i;
+    for (i = list->len; i > ind; i--)
+    {
+        list->data[i] = list->data[i - 1];
+    }
+    list->data[ind] = el;
+    list->len++;
+}</pre>
+      <dd>5. 删除delAt</dd>
+      <dd>删除线性表的元素</dd>
+      <dd>需不需要返回被删除的元素?</dd>
+      <pre>
+void delAt(List *list, int ind, int *el)
+{
+    if (ind &lt; 0 || ind > list->len)
+    {
+        printf("del-index overfollow\n");
+        return;
+    }
+    *el = list->data[ind];
+    int i;
+    for (i = ind; i &lt; list->len; i++)
+    {
+        list->data[i - 1] = list->data[i];
+    }
+    list->len--;
+}</pre>
+      <dd>[<span class="warn">思考</span>]删除前和删除后，最后一个元素有什么变化?</dd>
+      <dd>6. 输出</dd>
+      <dd>显示/遍历线性表的元素</dd>
+      <dd>如何个性化?</dd>
+      <dd>如何更直观?</dd>
+      <pre>
+void tranverse(List *list)
+{
+    int i;    
+    for (i = 0; i &lt; list->len; i++)
+    {
+        printf("%d\t", list->data[i]);
+    }    
+}</pre>
+      <pre>
+void tranverse(List *list)
+{
+    int i;
+    for (i = 0; i &lt; list->len; i++)
+    {
+        printf("%d\t", i);
+    }
+    printf("\n");
+    for (i = 0; i &lt; list->len; i++)
+    {
+        printf("%d\t", list->data[i]);
+    }
+    printf("\n");
+    printf("-----------------------\n");
+}</pre>
+      <!-- <dt>顺序表参考代码</dt>
+      <pre>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+#define MaxSize 5
+typedef struct
+{
+    int *data;
+    int len;
+} List;
+
+void Init(List *list)
+{
+    list->data = (int *)malloc(sizeof(int) * MaxSize);
+    if (!list->data)
+    {
+        printf("init fail\n");
+        return;
+    }
+    list->len = 0;
+    printf("init ok\n");
+}
+
+void assign(List *list, int arr[], int len)
+{
+    int i;
+    for (i = 0; i &lt; len; i++)
+    {
+        list->data[i] = arr[i];
+        list->len++;
+    }
+}
+
+void tranverse(List *list)
+{
+    int i;
+    for (i = 0; i &lt; list->len; i++)
+    {
+        printf("%d\t", i);
+    }
+    printf("\n");
+    for (i = 0; i &lt; list->len; i++)
+    {
+        printf("%d\t", list->data[i]);
+    }
+    printf("\n");
+    printf("--------------------------------------------------\n");
+}
+
+void getAt(List *list, int ind, int *res)
+{
+    if (ind &lt; 0 || ind > list->len - 1)
+    {
+        printf("get-index overfollow.\n");
+        return;
+    }
+    *res = list->data[ind];
+}
+
+void insertAt(List *list, int ind, int el)
+{
+    if (ind &lt; 0 || ind > list->len || ind > MaxSize)
+    {
+        printf("insert-index overfollow\n");
+        return;
+    }
+    int i;
+    for (i = list->len; i > ind; i--)
+    {
+        list->data[i] = list->data[i - 1];
+    }
+    list->data[ind] = el;
+    list->len++;
+}
+
+void delAt(List *list, int ind, int *el)
+{
+    if (ind &lt; 0 || ind > list->len)
+    {
+        printf("del-index overfollow\n");
+        return;
+    }
+    *el = list->data[ind];
+    int i;
+    for (i = ind; i &lt; list->len; i++)
+    {
+        list->data[i - 1] = list->data[i];
+    }
+    list->len--;
+}
+
+int main(int argc, char *argv[])
+{
+    int i, res;
+
+    List list;
+
+    Init(&list);
+
+    int val[10] = {10, 23, 4, 56, 26};
+    assign(&list, val, 5);
+
+    tranverse(&list);
+
+    getAt(&list, 3, &res);
+
+    insertAt(&list, 2, 11);
+    tranverse(&list);
+    delAt(&list, 2, &res);
+    tranverse(&list);
+
+    return 0;
+}</pre> -->
+    </dl>
+    <div id="footer"></div>
+    <script src="/utils/custom/footer.js"></script>
+  </div>
+</body>
+
+</html>

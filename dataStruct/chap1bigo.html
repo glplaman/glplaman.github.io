@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=No">
+  <title>时间复杂度 Time Complexity</title>
+  <link rel="stylesheet" href="/css/reset.css">
+  <base target="_blank">
+
+</head>
+
+<body>
+  <div class="w">
+    <header>
+      <h1>Time Complexity</h1>
+      <span>2026-12-27</span>
+    </header>
+    <dl>
+      <dt>概述 Overview</dt>
+      <dd>算法中，基本语句重复执行的次数是问题规模n的某个函数f(n)；记作</dd>
+      <dd class="txt-center txt-big txt-bold">T(n) = O(f(n)) </dd>
+      <dd>随着问题规模n的增加，算法执行时间的增长率和f(n)的增长率相同，称为时间复杂度 - Time Complexity</dd>
+      <dd>使用大 <strong>O</strong> 表示</dd>
+      <dt>焦点 Focus</dt>
+      <dd>问题规模n </dd>
+      <dd>语句频度 </dd>
+      <dt>基本步骤 Steps</dt>
+      <ol>
+        <li>找出执行次数最多的语句，通常是最内层循环的循环体 </li>
+        <li>计算该语句的执行次数和问题规模n的数量级关系</li>
+        <li>保留最高次幂[关键操作次数的数量级] - Keep Dominants</li>
+        <li>舍弃常数项/系数 - Drop Constants</li>
+        <li>舍弃非主导/低次幂 - Drop Non-Dominants</li>
+      </ol>
+      <div class="tips">当问题规模n达到一定数量级时，其系数和所有低次幂及常数项的影响忽略不计</div>
+      <dt>基本原则 Rules</dt>
+      <dd>加法：T(n) = T<sub>1</sub>(n) + T<sub>2</sub>(n) = O( max(f<sub>1</sub>(x),f<sub>2</sub>(x)) )</dd>
+      <dd>乘法：T(n) = T<sub>1</sub>(n) * T<sub>2</sub>(n) = O( f<sub>1</sub>(x) * f<sub>2</sub>(x) )</dd>
+      <dt>常见时间复杂度O()</dt>
+      <dd class="txt-center">常数阶O(1) &lt; 对数阶O(log<sub>2</sub>n) &lt; 线性阶O(n) &lt; 线性对数阶O(nlog<sub>2</sub>n) &lt;
+        平方阶O(n<sup>2</sup>) &lt; 立方阶O(n<sup>3</sup>)</dd>
+      <dt>O(1)</dt>
+      <dd>随着n的增加，操作次数不变</dd>
+      <pre>
+def add_items(n):
+    return n+n</pre>
+      <dt>O(n)</dt>
+      <pre>
+def print_items(n):
+  for i in range(n):
+    print(i)
+
+print_items(10)</pre>
+      <dd>O(n+n) = O(2n) = O(n)</dd>
+      <pre>
+def print_items(n):
+  for i in range(n):
+    print(i)
+  for j in range(n):
+      print(j)
+
+print_items(10)
+</pre>
+      <dd>执行次数：n+1；数量级：n；使用等差数列推导</dd>
+      <pre>
+void fn(int n)
+{
+    int i;
+    for (i = 0; i &lt;= n; i++)
+    {
+        i++;
+    }
+}</pre>
+      <pre>
+int fn(int n)
+{
+    if (!n)
+        return 1;
+    else
+        return n * fn(n - 1);
+}
+</pre>
+      <dt>O(n<sup>2</sup>)</dt>
+      <dd>O(n*n) = O(n<sup>2</sup>)</dd>
+      <pre>
+def print_items(n):
+  for i in range(n):
+    for j in range(n):
+      print(i,j)
+
+print_items(10)</pre>
+      <dd>O(n*n + n) = O(n<sup>2</sup> + n) = O(n<sup>2</sup>)</dd>
+      <pre>
+def print_items(n):
+  for i in range(n):
+    for j in range(n):
+      print(i,j)
+  for k in range(n):
+      print(k)
+
+print_items(10)</pre>
+      <dd>关键语句：x++；执行次数：n*n；数量级：n*n</dd>
+      <pre>
+void fn(int n)
+{
+    int i, j, x = 0;
+    for (i = 1; i &lt; n; i++)
+    {
+        for (j = i + 1; j &lt;= n; j++)
+        {
+            x++;
+        }
+    }
+}</pre>
+      <pre>
+s = 0;
+for (i = 0; i &lt; n; i++)
+    for (j = 0; j &lt; n; j++)
+        s += B[i][j];
+sum = s;</pre>
+      <dt>O(n<sup>3</sup>)</dt>
+      <dd>O(n*n*n) = O(n<sup>3</sup>)</dd>
+      <pre>
+def print_items(n):
+  for i in range(n):
+    for j in range(n):
+      for k in range(n):
+        print(i,j,k)
+  
+
+print_items(10)</pre>
+      <dd>关键语句：s++；执行次数：n*n*n；数量级：n*n*n</dd>
+      <pre>
+void fn(int n)
+{
+    int i, j, k, s;
+    for (i = 0; i &lt;= n; i++)
+    {
+        for (j = 0; j &lt;= i; j++)
+        {
+            for (k = 0; k &lt; j; k++)
+            {
+                s++;
+            }
+        }
+    }
+}</pre>
+      <dt>O(log<sub>2</sub>n)</dt>
+      <dd>执行次数没有达到n，而是n的对数阶</dd>
+      <pre>
+void fn(int n)
+{
+    int i = 0;
+    while (i &lt; n)
+    {
+        i += 2;
+    }
+}</pre>
+      <pre>
+void fn(int n)
+{
+    int i = 1;
+    while (i &lt;= n)
+    {
+        i *= 2;//引入中间变量k,令i=2k
+    }
+}</pre>
+      <dt>O(n<sup>1/2</sup>)</dt>
+      <pre>
+void fn(int n)
+{
+    int i = 0, sum = 0;
+    while (sum &lt;= n)
+    {
+        sum += ++i;
+    }
+}</pre>
+    </dl>
+    <h2>练习 Drill</h2>
+    <dl>
+      <dd class="mt2"><span class="point warn"><span class="iconfont icon-zanxinxingguanzhu"></span></span>
+        分析下面代码时间复杂度O()</dd>
+      <dd>A: O(n)</dd>
+      <dd>B: O(nlog<sub>2</sub>n)</dd>
+      <dd>C: O(n<sup>2</sup>)</dd>
+      <dd>D: O(log<sub>2</sub>n*log<sub>10</sub>n)</dd>
+      <dd class="grid grid2">
+        <pre>
+void fn(int n)
+{
+    int count = 0, k, j;
+    for (k = 0; k &lt;= n; k *= 2)
+    {
+        for (j = 0; j &lt;= n; j++)
+        {
+            count++;
+        }
+    }
+}
+//核心语句执行次数分别是2的倍数和1的倍数</pre>
+        <pre>
+void fn(int n)
+{
+    int count = 0, k, j;
+    for (k = 0; k &lt;= n; k *= 2)
+    {
+        for (j = 0; j &lt;= n; j *= 10)
+        {
+            count++;
+        }
+    }
+}
+//核心语句执行次数分别是2的倍数和10的倍数</pre>
+      </dd>
+      <dd class="mt2"><span class="point warn"><span class="iconfont icon-zanxinxingguanzhu"></span></span>
+        下列时间复杂度中最坏的是（D）。</dd>
+      <dd>A. O(1)</dd>
+      <dd>B. O(n)</dd>
+      <dd>C. O(log2n)</dd>
+      <dd>D. O(n2)</dd>
+      <dd class="mt2"><span class="point warn"><span
+            class="iconfont icon-zanxinxingguanzhu"></span></span>有时为了提高时间复杂度，会增加空间复杂度。因此，算法的时间复杂度和空间复杂度之间是有矛盾的。（√）
+      </dd>
+    </dl>
+    <div id="footer"></div>
+    <script src="/utils/custom/footer.js"></script>
+  </div>
+</body>
+
+</html>

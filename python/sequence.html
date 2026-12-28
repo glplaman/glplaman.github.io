@@ -5,33 +5,42 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>序列类型 Sequence Types</title>
-  <link rel="stylesheet" href="../css/common.css">
-  <link rel="stylesheet" href="../css/tbl-python.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="./css/style.css">
   <base target="_blank">
 </head>
 
 <body>
-  <header>
-    <h1>序列类型</h1>
-    <span>Sequence Types</span>
-  </header>
-  <dl>
-    <dt>关键字 Keywords</dt>
-    <dd>
-      <div>Mutable vs Immutable</div>
-      <div>shallow copy vs deep copy</div>
-      <div>更多信息，请访问 <a href="https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range">Sequence
-          Types</a></div>
-    </dd>
-    <dt>类型 Sequence Types</dt>
-    <dd class="sn">
-      <div><a href="./list.html">列表 list</a> - 可变序列 mutable sequences</div>
-      <div><a href="./tuple.html">元组 tuple</a> - 不可变序列 immutable sequences</div>
-      <div><a href="./range.html">范围 range</a> - 不可变序列 immutable sequence；数值型 numbers</div>
-    </dd>
-    <dt>通用操作 Common Sequence Operations</dt>
-    <dd>
-      <table class="python">
+  <div class="w">
+    <header>
+      <h1>序列类型</h1>
+      <span>Sequence Types</span>
+      <div class="custom-shape-divider-bottom-1765450800">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path
+            d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
+            opacity=".25" class="shape-fill"></path>
+          <path
+            d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z"
+            opacity=".5" class="shape-fill"></path>
+          <path
+            d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"
+            class="shape-fill"></path>
+        </svg>
+      </div>
+    </header>
+    <dl>
+      <dt>关键字 Keywords</dt>
+      <dd>Mutable vs Immutable</dd>
+      <dd>shallow copy vs deep copy</dd>
+      <dd>更多信息，请访问 <a href="https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range">Sequence
+          Types</a></dd>
+      <dt>类型 Sequence Types</dt>
+      <dd><a href="./list.html">列表 list</a> - 可变序列 mutable sequences</dd>
+      <dd><a href="./tuple.html">元组 tuple</a> - 不可变序列 immutable sequences</dd>
+      <dd><a href="./range.html">范围 range</a> - 不可变序列 immutable sequence；数值型 numbers</dd>
+      <dt>通用操作 Common Sequence Operations</dt>
+      <table style="max-width: 550px;">
         <tr>
           <th>operation</th>
           <th>result</th>
@@ -85,11 +94,9 @@
           <td>total number of occurrences of x in s</td>
         </tr>
       </table>
-    </dd>
-    <dt>可变序列操作 Mutable Sequence operations</dt>
-    <dd>
-      <div>常见操作如下表</div>
-      <table class="python">
+      <dt>可变序列操作 Mutable Sequence operations</dt>
+      <dd>常见操作如下表</dd>
+      <table style="max-width: 550px;">
         <tr>
           <th>operation</th>
           <th>result</th>
@@ -155,31 +162,27 @@
       </table>
       <pre>nums = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]</pre>
       <pre>nums = [0] * 10</pre>
-    </dd>
-    <dt>解构</dt>
-    <dd class="sn">
-      <div>完全解构 - 数量保持相同</div>
+      <dt>解构</dt>
+      <dd>完全解构 - 数量保持相同</dd>
       <pre>
 letters = ["a", "b", "c", "d", "e", "f"]
 
 # a b c
 f, s, t = letters</pre>
-      <div>部分解构 - 使用中间变量带 * 略去部分数据</div>
+      <dd>部分解构 - 使用中间变量带 * 略去部分数据</dd>
       <pre>
 # a b
 f, s, *other = letters
 
 # a f
 f, *other, s = letters</pre>
-    </dd>
-    <dt>遍历</dt>
-    <dd class="sn">
-      <div><a href="https://docs.python.org/3/reference/compound_stmts.html#the-for-statement">for-in</a></div>
+      <dt>遍历</dt>
+      <dd><a href="https://docs.python.org/3/reference/compound_stmts.html#the-for-statement">for-in</a></dd>
       <p>获取数据；但是无法直接获取数据对应的索引</p>
       <pre>
 for letter in letters:
   print(letter, end=" ")</pre>
-      <div><a href="https://docs.python.org/3/library/functions.html#enumerate">enumerate</a></div>
+      <dd><a href="https://docs.python.org/3/library/functions.html#enumerate">enumerate</a></dd>
       <p>内置函数</p>
       <p>将一个序列转换枚举对象；该对象每次迭代时，返回一个包含索引和数据的元组 tuple</p>
       <p>转换时，可以指定索引起始值</p>
@@ -194,7 +197,7 @@ list(enumerate(letters, start=2))</pre>
       <pre>
 for index, letter in enumerate(letters, start=2):
   print(index, letter)      </pre>
-      <div><a href="https://docs.python.org/3/library/functions.html#zip">zip</a></div>
+      <dd><a href="https://docs.python.org/3/library/functions.html#zip">zip</a></dd>
       <p>内置函数</p>
       <p>像拉链 zip一样，将2个或多个序列糅合|关联到一起</p>
       <p>多个序列迭代时候，分别获取对应位置的数据组成一个元组 tuple</p>
@@ -211,11 +214,9 @@ for letter in zip(nums, letters):
       <pre>
 for num, letter in zip(nums, letters):
     print(num, letter)</pre>
-    </dd>
-    <dd class="q">
-      <div>del和pop的区别</div>
-    </dd>
-  </dl>
+      <dd>del和pop的区别</dd>
+    </dl>
+  </div>
   <div id="footer"></div>
   <script src="/utils/custom/footer.js"></script>
 </body>

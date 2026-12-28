@@ -30,21 +30,30 @@
       </div>
     </header>
     <dl>
-      <dd>标准映射类型 Mapping - A mapping object maps hashable values to arbitrary objects.</dd>
+      <dt>概述 Overview</dt>
+      <dd>标准 <a href="https://docs.python.org/3/library/stdtypes.html#mapping-types-dict">映射类型 Mapping Types</a> - A
+        mapping object maps hashable values to arbitrary objects.</dd>
       <dd>花括号 {} 括起来的，以逗号分隔的，键值对集合 key-value pairs </dd>
-      <pre>{author:'glpla',url:'glpla.github.io'}</pre>
-      <dd>更多信息，请访问 <a href="https://docs.python.org/3/library/stdtypes.html#mapping-types-dict">Mapping Types</a></dd>
+      <div class="demo"> 字典数据</div>
+      <dd>管理商品、购物车、个人信息和配置等数据</dd>
+      <dd>可以嵌套，如产品的规格、地址信息等等</dd>
+      <pre>web = {author:'glpla',url:'glpla.github.io'}</pre>
+      <pre>product0 = {'id':0, 'name':'shoe', 'price':129}</pre>
+      <pre>product1 = {'id':1, 'name':'book', 'price':64}</pre>
+      <pre>product2 = {'id':2, 'name':'coffee', 'price':9.9}</pre>
+      <pre>products = [product0, product1, product2]</pre>
+      <pre>address = {'province':'','city':'','district':'','zipcode':''}</pre>
       <dt>键 key</dt>
+      <dd>唯一、不能重复：在一个字典中，每个 key 只能出现一次；重复使用，会覆盖前面的 key</dd>
       <dd>必须是不可变且可哈希（hashable）的对象</dd>
       <dd>可以作为 key 的对象：字符串、数字、元组等</dd>
       <dd>不可以作为 key 的对象：列表</dd>
       <dd>通常使用字符串作为 key；字符串 key 应使用''或""</dd>
-      <dd>唯一、不能重复：在一个字典中，每个 key 只能出现一次；重复使用，会覆盖前面的 key</dd>
       <dd>字典一旦创建，key 就确定下来，无法更改；如果你想改 key，必须：删除旧 key；添加新 key</dd>
       <dt>值 Value</dt>
       <dd>任意类型</dd>
       <dt>可哈希的 Hashable</dt>
-      <dd>一个对象是 可哈希的（hashable），当且仅当：</dd>
+      <dd>一个对象是 可哈希的 hashable，当且仅当：</dd>
       <dd>它在其整个生命周期中具有不可变的值（即内容不能改变）</dd>
       <dd>它实现了 __hash__() 方法（返回一个整数哈希值）</dd>
       <dd>它实现了 __eq__() 方法，并且 <strong>相等的对象必须有相同</strong> 的哈希值</dd>
@@ -91,7 +100,7 @@ d = {x: x for x in range(5)} </pre>
     </dl>
     <h2>操作 Operation</h2>
     <dl>
-      <table>
+      <table style="max-width: 550px;">
         <caption>字典常用方法</caption>
         <thead>
           <tr>
@@ -158,7 +167,7 @@ d = {x: x for x in range(5)} </pre>
       <dd class="tips">使用list()可将视图转换为列表</dd>
       <dt>清空 dict.clear()</dt>
       <dd>删除所有值对，返回 None</dd>
-      <table>
+      <table style="max-width: 550px;">
         <caption>全局函数</caption>
         <thead>
           <tr>
@@ -182,31 +191,53 @@ d = {x: x for x in range(5)} </pre>
         </tbody>
       </table>
       <div class="demo"> 遍历 for</div>
+      <dd>默认情况下，按照 key 遍历</dd>
+      <pre>
+>>> for k in d:
+...     print(k)
+...
+name
+age
+gender
+>>></pre>
+      <pre>
+>>> for k in d:
+...     print(d[k])
+...
+guilin
+18
+male
+>>></pre>
       <dd>可以使用任意合法标识符代替 key、value</dd>
       <dd>使用前可以预处理</dd>
       <pre>
-for key, value in d.items():
-  print(key, ":", value)</pre>
+>>> for i in d.items():
+...     print(i)
+...
+('name', 'gl')
+('age', 12)
+>>> for k in d.keys():
+...     print(k)
+...
+name
+age
+>>> for v in d.values():
+...     print(v)
+...
+gl
+12
+>>> for k,v in d.items():
+...     print(k,'-',v)
+...
+name - gl
+age - 12</pre>
+      <dd>其它处理</dd>
       <pre>
-for k in d.items():
-print(k)</pre>
-      <pre>
-for k in d.keys():
-print(k)</pre>
-      <pre>
-for k in sorted(d.keys()):
-print(k)</pre>
-      <pre>
-for k in d.values():
-print(k)</pre>
-      <div class="demo"> 字典列表</div>
-      <dd>列表的每一项都是一个字典</dd>
-      <dd>商品数据</dd>
-      <dd>可以嵌套，如产品的规格、地址信息等等</dd>
-      <pre>product0 = {'id':0, 'name':'shoe', 'price':129}</pre>
-      <pre>product1 = {'id':1, 'name':'book', 'price':64}</pre>
-      <pre>product2 = {'id':2, 'name':'coffee', 'price':9.9}</pre>
-      <pre>products = [product0, product1, product2]</pre>
+>>> for k in sorted(d.keys()):
+...     print(k)
+...
+age
+name</pre>
     </dl>
     <div id="footer"></div>
   </div>
